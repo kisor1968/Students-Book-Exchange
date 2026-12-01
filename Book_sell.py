@@ -294,14 +294,111 @@ st.markdown(
         z-index: 3;
     }
 
-    /* ========== Sidebar polish ========== */
+    /* ========== Sidebar – matching colourful front-end ========== */
     [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(240,248,240,0.92) 100%);
-        border-right: 1px solid rgba(20,90,50,0.12);
+        background: linear-gradient(175deg, 
+            #0d4a2a 0%, 
+            #145A32 25%, 
+            #1a7a45 55%, 
+            #27ae60 85%, 
+            #2d8f4e 100%) !important;
+        border-right: none !important;
+        box-shadow: 4px 0 24px rgba(13, 74, 42, 0.35);
     }
     
+    [data-testid="stSidebar"] > div:first-child {
+        background: transparent !important;
+        padding-top: 1.2rem;
+    }
+    
+    /* Sidebar headers & text */
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] .stMarkdown p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] span {
+        color: #ffffff !important;
+    }
+    
+    [data-testid="stSidebar"] h2 {
+        font-size: 1.35rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.3px;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        margin-bottom: 0.6rem !important;
+    }
+    
+    [data-testid="stSidebar"] h3 {
+        font-size: 1.1rem !important;
+        color: #F9E79F !important;
+        text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    
+    /* Radio / navigation items */
     [data-testid="stSidebar"] .stRadio > label {
         font-weight: 500;
+        color: rgba(255,255,255,0.92) !important;
+    }
+    
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        background: rgba(255,255,255,0.08) !important;
+        border-radius: 12px !important;
+        padding: 0.55rem 0.9rem !important;
+        margin-bottom: 0.35rem !important;
+        border: 1px solid rgba(255,255,255,0.12) !important;
+        transition: all 0.25s ease !important;
+    }
+    
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover {
+        background: rgba(255,255,255,0.18) !important;
+        border-color: rgba(249, 231, 159, 0.45) !important;
+        transform: translateX(4px);
+    }
+    
+    /* Selected radio */
+    [data-testid="stSidebar"] [role="radiogroup"] label[data-checked="true"],
+    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+        background: linear-gradient(135deg, rgba(249,231,159,0.25), rgba(255,255,255,0.15)) !important;
+        border-color: #F9E79F !important;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+    
+    /* Expander in sidebar */
+    [data-testid="stSidebar"] [data-testid="stExpander"] {
+        background: rgba(255,255,255,0.1) !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(255,255,255,0.18) !important;
+        overflow: hidden;
+    }
+    
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary,
+    [data-testid="stSidebar"] [data-testid="stExpander"] p,
+    [data-testid="stSidebar"] [data-testid="stExpander"] li,
+    [data-testid="stSidebar"] [data-testid="stExpander"] strong {
+        color: #ffffff !important;
+    }
+    
+    [data-testid="stSidebar"] [data-testid="stExpander"] summary {
+        font-weight: 600 !important;
+        color: #F9E79F !important;
+    }
+    
+    [data-testid="stSidebar"] hr {
+        border-color: rgba(255,255,255,0.22) !important;
+        margin: 1rem 0 !important;
+    }
+    
+    /* Sidebar scrollbar */
+    [data-testid="stSidebar"] ::-webkit-scrollbar {
+        width: 6px;
+    }
+    [data-testid="stSidebar"] ::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.15);
+    }
+    [data-testid="stSidebar"] ::-webkit-scrollbar-thumb {
+        background: rgba(249,231,159,0.45);
+        border-radius: 10px;
     }
 
     /* ========== Buttons ========== */
@@ -361,37 +458,91 @@ st.markdown(
         transform: scale(1.04) rotate(1deg);
     }
 
-    /* ========== Section headers ========== */
+    /* ========== Section headers – matching front-end ========== */
     .section-header {
-        background: linear-gradient(90deg, rgba(20,90,50,0.1), transparent);
-        padding: 0.6rem 1rem;
-        border-left: 5px solid #145A32;
-        border-radius: 0 12px 12px 0;
-        margin-bottom: 1.2rem;
+        background: linear-gradient(90deg, 
+            rgba(20,90,50,0.18) 0%, 
+            rgba(39,174,96,0.08) 60%, 
+            transparent 100%);
+        padding: 0.75rem 1.2rem;
+        border-left: 6px solid #145A32;
+        border-radius: 0 16px 16px 0;
+        margin-bottom: 1.3rem;
+        box-shadow: 0 4px 14px rgba(20,90,50,0.08);
+    }
+    
+    .section-header h2, .section-header h3 {
+        color: #0d4a2a !important;
+        text-shadow: 0 1px 2px rgba(255,255,255,0.6);
     }
 
     /* ========== Footer ========== */
     .custom-footer {
         text-align: center;
-        color: #666;
+        color: #145A32;
         font-size: 0.9rem;
+        font-weight: 500;
         padding: 1.5rem 0 0.5rem;
         margin-top: 2rem;
-        border-top: 1px solid rgba(20,90,50,0.15);
+        border-top: 2px solid rgba(20,90,50,0.18);
+        background: linear-gradient(90deg, transparent, rgba(20,90,50,0.06), transparent);
     }
 
     /* Hide Streamlit branding slightly */
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
     
-    /* Form containers */
+    /* Form containers – richer glass style */
     [data-testid="stForm"] {
-        background: rgba(255,255,255,0.65);
-        backdrop-filter: blur(10px);
-        border-radius: 18px;
-        padding: 1.5rem;
-        border: 1px solid rgba(20,90,50,0.12);
-        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        background: linear-gradient(145deg, 
+            rgba(255,255,255,0.78) 0%, 
+            rgba(240,250,240,0.72) 100%);
+        backdrop-filter: blur(14px);
+        border-radius: 20px;
+        padding: 1.6rem;
+        border: 1px solid rgba(20,90,50,0.18);
+        box-shadow: 
+            0 10px 32px rgba(20,90,50,0.1),
+            inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+    
+    /* Input fields polish */
+    [data-testid="stForm"] input,
+    [data-testid="stForm"] textarea,
+    [data-testid="stForm"] [data-baseweb="select"] {
+        border-radius: 10px !important;
+    }
+    
+    /* Info / success / warning boxes */
+    [data-testid="stAlert"] {
+        border-radius: 14px !important;
+        border-left-width: 5px !important;
+    }
+    
+    /* Chat messages */
+    [data-testid="stChatMessage"] {
+        border-radius: 16px !important;
+        background: rgba(255,255,255,0.7) !important;
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(20,90,50,0.1);
+        margin-bottom: 0.6rem;
+    }
+    
+    /* Metric / caption polish */
+    .stCaption, [data-testid="stCaption"] {
+        color: #1a5c35 !important;
+    }
+    
+    /* Divider */
+    hr {
+        border-color: rgba(20,90,50,0.18) !important;
+    }
+    
+    /* Selectbox / text input in main area */
+    .stSelectbox > div > div,
+    .stTextInput > div > div > input {
+        border-radius: 10px !important;
+        border-color: rgba(20,90,50,0.25) !important;
     }
     </style>
     """,
@@ -659,10 +810,12 @@ with col_title:
 
 st.markdown(
     """
-    <div style="background: rgba(255,255,255,0.55); backdrop-filter: blur(8px); 
-                border-radius: 14px; padding: 1rem 1.4rem; margin-bottom: 1rem;
-                border: 1px solid rgba(20,90,50,0.15); text-align: center;">
-      <span style="font-size: 1.05rem; color: #145A32; font-weight: 500;">
+    <div style="background: linear-gradient(135deg, rgba(20,90,50,0.12), rgba(39,174,96,0.08)); 
+                backdrop-filter: blur(10px); 
+                border-radius: 16px; padding: 1.1rem 1.5rem; margin-bottom: 1rem;
+                border: 1px solid rgba(20,90,50,0.2); text-align: center;
+                box-shadow: 0 6px 20px rgba(20,90,50,0.08);">
+      <span style="font-size: 1.05rem; color: #0d4a2a; font-weight: 500;">
         Welcome to the official peer-to-peer textbook & reference book marketplace for students.
         Pass down your old books to juniors at affordable prices and buy what you need directly from your seniors!
       </span>
@@ -672,7 +825,7 @@ st.markdown(
 )
 
 st.markdown(
-    """<p style="color: #666666; font-size: 13px; text-align: center; margin-top: 8px;">© Dr. Kisor Mukhopadhyay, Prabhu Jagatbandhu College. All rights reserved.</p>""",
+    """<p style="color: #145A32; font-size: 13px; text-align: center; margin-top: 8px; font-weight: 500;">© Dr. Kisor Mukhopadhyay, Prabhu Jagatbandhu College. All rights reserved.</p>""",
     unsafe_allow_html=True,
 )
 st.divider()

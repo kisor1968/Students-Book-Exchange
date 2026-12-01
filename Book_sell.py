@@ -122,20 +122,54 @@ st.markdown(
         100% { background-position: -200% 0; }
     }
 
-    /* ========== Floating Animation ========== */
+    /* ========== Floating & Exchange Animations ========== */
     @keyframes float {
         0%, 100% { transform: translateY(0px) rotate(0deg); }
-        50% { transform: translateY(-12px) rotate(1.5deg); }
+        50% { transform: translateY(-14px) rotate(2deg); }
     }
     
     @keyframes float-slow {
         0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-8px); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes float-left {
+        0%, 100% { transform: translate(0, 0) rotate(-5deg); }
+        50% { transform: translate(-12px, -18px) rotate(5deg); }
+    }
+    
+    @keyframes float-right {
+        0%, 100% { transform: translate(0, 0) rotate(5deg); }
+        50% { transform: translate(12px, -16px) rotate(-5deg); }
+    }
+    
+    @keyframes bounce-book {
+        0%, 100% { transform: translateY(0) scale(1); }
+        30% { transform: translateY(-18px) scale(1.08); }
+        50% { transform: translateY(-8px) scale(1.03); }
+        70% { transform: translateY(-14px) scale(1.06); }
+    }
+    
+    @keyframes exchange-arrow {
+        0% { transform: translateX(-8px); opacity: 0.5; }
+        50% { transform: translateX(8px); opacity: 1; }
+        100% { transform: translateX(-8px); opacity: 0.5; }
+    }
+    
+    @keyframes gradient-shift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
     }
     
     @keyframes pulse-glow {
         0%, 100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4); }
         50% { box-shadow: 0 0 20px 8px rgba(39, 174, 96, 0.15); }
+    }
+    
+    @keyframes sparkle {
+        0%, 100% { opacity: 0.3; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.2); }
     }
     
     .float-anim {
@@ -146,60 +180,118 @@ st.markdown(
         animation: float-slow 6s ease-in-out infinite;
     }
 
-    /* ========== Hero / 3D Title Section ========== */
+    /* ========== Colourful Animated Hero Header ========== */
     .hero-3d {
-        background: linear-gradient(135deg, rgba(20,90,50,0.92) 0%, rgba(39,174,96,0.85) 50%, rgba(140,109,54,0.9) 100%);
+        background: linear-gradient(125deg, 
+            #0d4a2a 0%, 
+            #1a7a45 20%, 
+            #27ae60 40%, 
+            #2ecc71 55%, 
+            #f39c12 75%, 
+            #e67e22 90%, 
+            #8B6914 100%);
+        background-size: 300% 300%;
+        animation: gradient-shift 12s ease infinite;
         border-radius: 24px;
-        padding: 2.2rem 2rem;
-        margin-bottom: 1.8rem;
+        padding: 1.8rem 1.8rem 1.6rem;
+        margin-bottom: 1.5rem;
         position: relative;
         overflow: hidden;
-        box-shadow: 0 20px 50px rgba(20, 90, 50, 0.35);
+        box-shadow: 
+            0 20px 50px rgba(20, 90, 50, 0.4),
+            0 0 0 1px rgba(255,255,255,0.15) inset;
         transform-style: preserve-3d;
+        min-height: 160px;
     }
     
-    .hero-3d::before {
-        content: '📚';
+    /* Floating book particles */
+    .hero-3d .book-particle {
         position: absolute;
-        font-size: 140px;
-        opacity: 0.08;
-        right: 20px;
-        top: -20px;
-        animation: float 7s ease-in-out infinite;
+        font-size: 1.6rem;
+        opacity: 0.55;
+        pointer-events: none;
+        z-index: 1;
     }
     
-    .hero-3d::after {
-        content: '📖';
+    .hero-3d .bp1 { top: 12%; left: 4%;  animation: float-left 4.5s ease-in-out infinite; }
+    .hero-3d .bp2 { top: 55%; left: 8%;  animation: bounce-book 3.8s ease-in-out infinite 0.3s; font-size: 1.3rem; }
+    .hero-3d .bp3 { top: 18%; right: 6%; animation: float-right 5.2s ease-in-out infinite; }
+    .hero-3d .bp4 { top: 60%; right: 10%; animation: float 4.2s ease-in-out infinite 0.6s; font-size: 1.4rem; }
+    .hero-3d .bp5 { top: 8%; left: 22%;  animation: sparkle 3s ease-in-out infinite; font-size: 1.1rem; }
+    .hero-3d .bp6 { bottom: 10%; left: 18%; animation: float-slow 5.5s ease-in-out infinite 0.4s; font-size: 1.2rem; }
+    .hero-3d .bp7 { top: 35%; right: 18%; animation: bounce-book 4.5s ease-in-out infinite 0.8s; font-size: 1.25rem; }
+    .hero-3d .bp8 { bottom: 15%; right: 22%; animation: float-left 6s ease-in-out infinite 0.2s; font-size: 1.15rem; }
+    
+    /* Exchange scene in the middle-right */
+    .exchange-scene {
         position: absolute;
-        font-size: 90px;
-        opacity: 0.07;
-        left: 30px;
-        bottom: -10px;
-        animation: float-slow 8s ease-in-out infinite reverse;
+        right: 28px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        z-index: 2;
+        background: rgba(255,255,255,0.12);
+        backdrop-filter: blur(6px);
+        padding: 10px 16px;
+        border-radius: 50px;
+        border: 1px solid rgba(255,255,255,0.25);
+    }
+    
+    .exchange-scene .student {
+        font-size: 1.8rem;
+        animation: float 3.5s ease-in-out infinite;
+    }
+    
+    .exchange-scene .book-icon {
+        font-size: 1.5rem;
+        animation: bounce-book 2.8s ease-in-out infinite;
+    }
+    
+    .exchange-scene .arrow {
+        font-size: 1.3rem;
+        color: #F9E79F;
+        animation: exchange-arrow 1.8s ease-in-out infinite;
+        font-weight: bold;
     }
     
     .hero-title {
         color: white !important;
-        font-size: 2.6rem !important;
+        font-size: 2.45rem !important;
         font-weight: 700 !important;
-        margin-bottom: 0.3rem !important;
-        text-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        margin-bottom: 0.25rem !important;
+        text-shadow: 0 4px 18px rgba(0,0,0,0.35);
         letter-spacing: -0.5px;
+        position: relative;
+        z-index: 3;
     }
     
     .hero-subtitle {
-        color: rgba(255,255,255,0.92);
-        font-size: 1.15rem;
+        color: rgba(255,255,255,0.95);
+        font-size: 1.1rem;
         font-weight: 400;
-        margin-bottom: 0.2rem;
+        margin-bottom: 0.15rem;
+        position: relative;
+        z-index: 3;
     }
     
     .hero-college {
         color: #F9E79F;
-        font-size: 1.7rem;
+        font-size: 1.65rem;
         font-weight: 700;
-        margin-top: 0.4rem;
-        text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        margin-top: 0.3rem;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+        position: relative;
+        z-index: 3;
+    }
+    
+    .hero-location {
+        color: rgba(255,255,255,0.88);
+        font-size: 0.92rem;
+        margin-top: 4px;
+        position: relative;
+        z-index: 3;
     }
 
     /* ========== Sidebar polish ========== */
@@ -535,10 +627,29 @@ with col_title:
   st.markdown(
       """
       <div class="hero-3d">
+        <!-- Floating colourful book particles -->
+        <span class="book-particle bp1">📚</span>
+        <span class="book-particle bp2">📖</span>
+        <span class="book-particle bp3">📗</span>
+        <span class="book-particle bp4">📘</span>
+        <span class="book-particle bp5">✨</span>
+        <span class="book-particle bp6">📙</span>
+        <span class="book-particle bp7">📕</span>
+        <span class="book-particle bp8">📓</span>
+        
+        <!-- Animated exchange scene (students passing books) -->
+        <div class="exchange-scene">
+          <span class="student">👩‍🎓</span>
+          <span class="book-icon">📕</span>
+          <span class="arrow">⇄</span>
+          <span class="book-icon">📗</span>
+          <span class="student">👨‍🎓</span>
+        </div>
+        
         <div class="hero-title">Textbook Exchange Platform</div>
         <div class="hero-subtitle">Maintained by</div>
         <div class="hero-college">Prabhu Jagatbandhu College</div>
-        <div style="color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-top: 4px;">
+        <div class="hero-location">
           Andul-Mouri, Howrah • Pin-711302 &nbsp;|&nbsp; Campus Textbook Exchange Programme
         </div>
       </div>
@@ -1558,8 +1669,17 @@ else:
   st.markdown(
       """
       <div class="hero-3d" style="margin-bottom: 2rem;">
+        <span class="book-particle bp1">📚</span>
+        <span class="book-particle bp3">📗</span>
+        <span class="book-particle bp4">📘</span>
+        <span class="book-particle bp7">📕</span>
+        <div class="exchange-scene" style="right: 20px;">
+          <span class="student">👩‍🎓</span>
+          <span class="arrow">⇄</span>
+          <span class="student">👨‍🎓</span>
+        </div>
         <div class="hero-title" style="font-size: 2.2rem;">ℹ️ About PJC Textbook Exchange</div>
-        <div class="hero-subtitle" style="font-size: 1.15rem; max-width: 700px;">
+        <div class="hero-subtitle" style="font-size: 1.1rem; max-width: 620px;">
           A student welfare initiative that helps students of West Bengal save money by reusing textbooks & reference books sustainably.
         </div>
       </div>

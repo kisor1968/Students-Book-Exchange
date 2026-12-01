@@ -9,6 +9,7 @@ from google.oauth2.service_account import Credentials
 import pandas as pd
 import qrcode
 import streamlit as st
+from PIL import Image
 
 # --- Page Configuration ---
 st.set_page_config(
@@ -45,6 +46,265 @@ def set_background(image_file):
 
 
 set_background("background.png")
+
+# --- Global Custom CSS for Attractive 3D Animated UI ---
+st.markdown(
+    """
+    <style>
+    /* ========== Modern Typography & Base ========== */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+    
+    html, body, [class*="css"] {
+        font-family: 'Poppins', sans-serif;
+    }
+    
+    h1, h2, h3 {
+        font-family: 'Playfair Display', serif !important;
+    }
+
+    /* ========== Glassmorphism Cards ========== */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 8px 32px rgba(20, 90, 50, 0.15);
+        padding: 1.5rem;
+        margin-bottom: 1.2rem;
+        transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        transform-style: preserve-3d;
+        perspective: 1000px;
+    }
+    
+    .glass-card:hover {
+        transform: translateY(-8px) rotateX(2deg) scale(1.01);
+        box-shadow: 0 20px 40px rgba(20, 90, 50, 0.25);
+        border-color: rgba(20, 90, 50, 0.4);
+    }
+
+    /* ========== 3D Book Card ========== */
+    .book-3d-card {
+        background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(245,250,245,0.85));
+        border-radius: 18px;
+        padding: 1.4rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 
+            0 10px 30px rgba(0,0,0,0.08),
+            0 1px 3px rgba(0,0,0,0.05),
+            inset 0 1px 0 rgba(255,255,255,0.8);
+        border: 1px solid rgba(20, 90, 50, 0.12);
+        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        transform-style: preserve-3d;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .book-3d-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #145A32, #27AE60, #145A32);
+        background-size: 200% 100%;
+        animation: shimmer 3s ease-in-out infinite;
+    }
+    
+    .book-3d-card:hover {
+        transform: translateY(-12px) rotateY(-3deg) scale(1.015);
+        box-shadow: 
+            0 25px 50px rgba(20, 90, 50, 0.2),
+            0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    @keyframes shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    /* ========== Floating Animation ========== */
+    @keyframes float {
+        0%, 100% { transform: translateY(0px) rotate(0deg); }
+        50% { transform: translateY(-12px) rotate(1.5deg); }
+    }
+    
+    @keyframes float-slow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-8px); }
+    }
+    
+    @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4); }
+        50% { box-shadow: 0 0 20px 8px rgba(39, 174, 96, 0.15); }
+    }
+    
+    .float-anim {
+        animation: float 5s ease-in-out infinite;
+    }
+    
+    .float-slow {
+        animation: float-slow 6s ease-in-out infinite;
+    }
+
+    /* ========== Hero / 3D Title Section ========== */
+    .hero-3d {
+        background: linear-gradient(135deg, rgba(20,90,50,0.92) 0%, rgba(39,174,96,0.85) 50%, rgba(140,109,54,0.9) 100%);
+        border-radius: 24px;
+        padding: 2.2rem 2rem;
+        margin-bottom: 1.8rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(20, 90, 50, 0.35);
+        transform-style: preserve-3d;
+    }
+    
+    .hero-3d::before {
+        content: '📚';
+        position: absolute;
+        font-size: 140px;
+        opacity: 0.08;
+        right: 20px;
+        top: -20px;
+        animation: float 7s ease-in-out infinite;
+    }
+    
+    .hero-3d::after {
+        content: '📖';
+        position: absolute;
+        font-size: 90px;
+        opacity: 0.07;
+        left: 30px;
+        bottom: -10px;
+        animation: float-slow 8s ease-in-out infinite reverse;
+    }
+    
+    .hero-title {
+        color: white !important;
+        font-size: 2.6rem !important;
+        font-weight: 700 !important;
+        margin-bottom: 0.3rem !important;
+        text-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        letter-spacing: -0.5px;
+    }
+    
+    .hero-subtitle {
+        color: rgba(255,255,255,0.92);
+        font-size: 1.15rem;
+        font-weight: 400;
+        margin-bottom: 0.2rem;
+    }
+    
+    .hero-college {
+        color: #F9E79F;
+        font-size: 1.7rem;
+        font-weight: 700;
+        margin-top: 0.4rem;
+        text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* ========== Sidebar polish ========== */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(240,248,240,0.92) 100%);
+        border-right: 1px solid rgba(20,90,50,0.12);
+    }
+    
+    [data-testid="stSidebar"] .stRadio > label {
+        font-weight: 500;
+    }
+
+    /* ========== Buttons ========== */
+    .stButton > button {
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        transition: all 0.3s ease !important;
+        border: none !important;
+    }
+    
+    .stButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(20, 90, 50, 0.25);
+    }
+    
+    /* Primary action buttons */
+    div[data-testid="stForm"] button[kind="primary"],
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #145A32, #27AE60) !important;
+        color: white !important;
+    }
+
+    /* ========== Price badge ========== */
+    .price-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #145A32, #1E8449);
+        color: white;
+        padding: 0.35rem 0.9rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        box-shadow: 0 4px 12px rgba(20, 90, 50, 0.3);
+        animation: pulse-glow 3s infinite;
+    }
+
+    /* ========== Condition chips ========== */
+    .cond-chip {
+        display: inline-block;
+        padding: 0.2rem 0.7rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    .cond-new { background: #D5F5E3; color: #145A32; }
+    .cond-good { background: #FCF3CF; color: #7D6608; }
+    .cond-fair { background: #FADBD8; color: #922B21; }
+
+    /* ========== Image preview frame ========== */
+    .book-img-frame {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        border: 3px solid rgba(255,255,255,0.8);
+        transition: transform 0.4s ease;
+    }
+    .book-img-frame:hover {
+        transform: scale(1.04) rotate(1deg);
+    }
+
+    /* ========== Section headers ========== */
+    .section-header {
+        background: linear-gradient(90deg, rgba(20,90,50,0.1), transparent);
+        padding: 0.6rem 1rem;
+        border-left: 5px solid #145A32;
+        border-radius: 0 12px 12px 0;
+        margin-bottom: 1.2rem;
+    }
+
+    /* ========== Footer ========== */
+    .custom-footer {
+        text-align: center;
+        color: #666;
+        font-size: 0.9rem;
+        padding: 1.5rem 0 0.5rem;
+        margin-top: 2rem;
+        border-top: 1px solid rgba(20,90,50,0.15);
+    }
+
+    /* Hide Streamlit branding slightly */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    
+    /* Form containers */
+    [data-testid="stForm"] {
+        background: rgba(255,255,255,0.65);
+        backdrop-filter: blur(10px);
+        border-radius: 18px;
+        padding: 1.5rem;
+        border: 1px solid rgba(20,90,50,0.12);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 # --- Direct Google Sheets Connection Setup ---
 SCOPES = [
@@ -153,6 +413,26 @@ def contains_profanity(text):
   return False
 
 
+def process_book_image(uploaded_file):
+  """Resize image and convert to base64 string for storage."""
+  if uploaded_file is None:
+    return ""
+  try:
+    img = Image.open(uploaded_file)
+    # Convert to RGB if necessary (handles PNG with alpha)
+    if img.mode in ("RGBA", "P"):
+      img = img.convert("RGB")
+    # Resize keeping aspect ratio (max side 320px)
+    max_side = 320
+    img.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+    buf = BytesIO()
+    img.save(buf, format="JPEG", quality=78, optimize=True)
+    b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+    return b64
+  except Exception:
+    return ""
+
+
 def get_gspread_client():
   creds_dict = dict(st.secrets["connections"]["gsheets"])
   creds_dict.pop("spreadsheet", None)
@@ -177,6 +457,10 @@ def load_data():
     df["PIN"] = df["PIN"].astype(str).fillna("")
   if "Secret Word" in df.columns:
     df["Secret Word"] = df["Secret Word"].astype(str).fillna("")
+  if "Book Image" not in df.columns:
+    df["Book Image"] = ""
+  else:
+    df["Book Image"] = df["Book Image"].astype(str).fillna("")
   return df
 
 
@@ -186,6 +470,9 @@ def update_data(df):
   sheet = client.open_by_url(spreadsheet_url).worksheet("Sheet1")
   # Clean NaN values to prevent JSON compliance errors
   df = df.fillna("")
+  # Ensure Book Image column exists
+  if "Book Image" not in df.columns:
+    df["Book Image"] = ""
   sheet.update([df.columns.values.tolist()] + df.values.tolist(), "A1")
 
 
@@ -228,48 +515,53 @@ if "books_db" not in st.session_state:
     st.session_state.books_db = pd.DataFrame()
     st.error(f"Error loading initial data: {e}")
 
-# --- Header Section with Logo ---
+# --- Header Section with Logo + 3D Hero ---
 col_logo, col_title = st.columns([1, 5])
 
 with col_logo:
   try:
     st.image("logo_pjc.png", width=110)
   except Exception:
-    st.warning(
-        "Logo file not found. Please save 'logo_pjc.png' in the app directory."
+    st.markdown(
+        """
+        <div class="float-anim" style="font-size: 70px; text-align: center;">
+          📚
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
 with col_title:
-  title_color1 = "#145A32"
   st.markdown(
-      f"<h1 style='color: {title_color1}; margin-bottom: 0px;'>Textbook"
-      " Exchange Platform</h1>",
+      """
+      <div class="hero-3d">
+        <div class="hero-title">Textbook Exchange Platform</div>
+        <div class="hero-subtitle">Maintained by</div>
+        <div class="hero-college">Prabhu Jagatbandhu College</div>
+        <div style="color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-top: 4px;">
+          Andul-Mouri, Howrah • Pin-711302 &nbsp;|&nbsp; Campus Textbook Exchange Programme
+        </div>
+      </div>
+      """,
       unsafe_allow_html=True,
   )
-  st.markdown(
-      '<p style="color: #8C6D36; font-style: italic; margin-bottom:'
-      ' 2px;">Maintained by:</p>',
-      unsafe_allow_html=True,
-  )
-  st.markdown(
-      '<div style="color: #8C6D36; font-size: 32px; font-weight: bold; margin-top:'
-      ' 0px;">Prabhu Jagatbandhu College</div>',
-      unsafe_allow_html=True,
-  )
-  st.markdown(
-      '<p style="color: #8C6D36; font-size: 16px; margin-top: -15px;">Andul-Mouri,'
-      " Howrah, Pin- 711302</p>",
-      unsafe_allow_html=True,
-  )
-  st.subheader("Campus Textbook Exchange Programme")
 
 st.markdown(
-    "Welcome to the official peer-to-peer textbook/reference book marketplace for students. "
-    "Pass down your old books to juniors at affordable prices and buy what you"
-    " need directly from your seniors!"
+    """
+    <div style="background: rgba(255,255,255,0.55); backdrop-filter: blur(8px); 
+                border-radius: 14px; padding: 1rem 1.4rem; margin-bottom: 1rem;
+                border: 1px solid rgba(20,90,50,0.15); text-align: center;">
+      <span style="font-size: 1.05rem; color: #145A32; font-weight: 500;">
+        Welcome to the official peer-to-peer textbook & reference book marketplace for students.
+        Pass down your old books to juniors at affordable prices and buy what you need directly from your seniors!
+      </span>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
+
 st.markdown(
-    """<p style="color: #666666; font-size: 13px; text-align: center; margin-top: 30px;">© Dr. Kisor Mukhopadhyay, Prabhu Jagatbandhu College. All rights reserved.</p>""",
+    """<p style="color: #666666; font-size: 13px; text-align: center; margin-top: 8px;">© Dr. Kisor Mukhopadhyay, Prabhu Jagatbandhu College. All rights reserved.</p>""",
     unsafe_allow_html=True,
 )
 st.divider()
@@ -290,16 +582,18 @@ menu = st.sidebar.radio(
 st.sidebar.markdown("---")
 st.sidebar.subheader("📖 Quick User Guide")
 
-with st.sidebar.expander("How to Use This App"):
+with st.sidebar.expander("How to Use This App", expanded=False):
   st.markdown("""
     **1. Browse Available Books**
     * Go to **Browse available books** from the main menu.
     * Use filters (Department, Semester) or search by title/author.
     * Click **📱 WhatsApp QR** to scan and chat with the seller instantly.
+    * See book photos when sellers have uploaded them!
     
     **2. List Your Old Book**
     * Select **List a book for sale**.
     * Fill out the book details, price, and your contact info.
+    * **Upload a clear photo** of your book (optional but highly recommended).
     * *Important:* Set a **4-digit PIN** and a **Secret Recovery Word** so you can manage or edit your listing later.
     
     **3. Edit or Mark as Sold**
@@ -315,7 +609,10 @@ with st.sidebar.expander("How to Use This App"):
 # 1. BROWSE, EDIT & MARK AS SOLD SECTION
 # ==========================================
 if menu == "Browse available books":
-  st.header("📖 Browse Available Text/reference books")
+  st.markdown(
+      '<div class="section-header"><h2 style="margin:0; color:#145A32;">📖 Browse Available Text / Reference Books</h2></div>',
+      unsafe_allow_html=True,
+  )
 
   try:
     st.session_state.books_db = load_data()
@@ -373,20 +670,67 @@ if menu == "Browse available books":
       if selected_sem != "All":
         filtered_df = filtered_df[filtered_df["Semester"] == selected_sem]
 
-      st.markdown(f"### Showing {len(filtered_df)} available book(s)")
+      st.markdown(
+          f"""
+          <div style="background: linear-gradient(90deg, #145A32, #27AE60); 
+                      color: white; padding: 0.6rem 1.2rem; border-radius: 12px; 
+                      display: inline-block; margin: 0.8rem 0 1.2rem; font-weight: 600;">
+            Showing {len(filtered_df)} available book(s)
+          </div>
+          """,
+          unsafe_allow_html=True,
+      )
 
       for index, row in filtered_df.iterrows():
         with st.container():
-          col_a, col_b, col_c = st.columns([2.5, 1.2, 1])
+          # Use columns: image | details | actions
+          has_image = (
+              "Book Image" in row
+              and isinstance(row["Book Image"], str)
+              and len(str(row["Book Image"]).strip()) > 50
+          )
+
+          if has_image:
+            col_img, col_a, col_b, col_c = st.columns([1.1, 2.2, 1.2, 1.1])
+          else:
+            col_img = None
+            col_a, col_b, col_c = st.columns([2.5, 1.2, 1.1])
+
+          if has_image and col_img is not None:
+            with col_img:
+              try:
+                img_bytes = base64.b64decode(row["Book Image"])
+                st.markdown('<div class="book-img-frame">', unsafe_allow_html=True)
+                st.image(img_bytes, use_container_width=True)
+                st.markdown("</div>", unsafe_allow_html=True)
+              except Exception:
+                st.markdown(
+                    '<div style="height:140px; background:#e8f5e9; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:40px;">📚</div>',
+                    unsafe_allow_html=True,
+                )
+
           with col_a:
             st.markdown(
-                f"#### {row['Title']} by <em>{row['Author']}</em>",
+                f"#### {row['Title']}  \n<em style='color:#555; font-size:0.95rem;'>{row['Author']}</em>",
                 unsafe_allow_html=True,
             )
             st.caption(
                 f"**Department:** {row['Department']} | **Semester:**"
-                f" {row['Semester']} | **Condition:** {row['Condition']}"
+                f" {row['Semester']}"
             )
+            # Condition chip
+            cond = str(row.get("Condition", "")).strip()
+            if "Like New" in cond:
+              chip_class = "cond-new"
+            elif "Good" in cond:
+              chip_class = "cond-good"
+            else:
+              chip_class = "cond-fair"
+            st.markdown(
+                f'<span class="cond-chip {chip_class}">{cond}</span>',
+                unsafe_allow_html=True,
+            )
+
             district_val = (
                 row.get("District", "") if "District" in row else ""
             )
@@ -396,7 +740,10 @@ if menu == "Browse available books":
                   f"📍 **District:** {district_val} | **Institution:**"
                   f" {inst_val}"
               )
-            st.write(f"🏷️ **Price:** ₹{row['Price (₹)']}")
+            st.markdown(
+                f'<div style="margin-top:8px;"><span class="price-badge">₹{row["Price (₹)"]}</span></div>',
+                unsafe_allow_html=True,
+            )
 
           with col_b:
             st.markdown(f"**Seller:** {row['Seller Name']}")
@@ -514,6 +861,8 @@ if menu == "Browse available books":
                     full_df["Secret Word"] = (
                         full_df["Secret Word"].astype(str).fillna("")
                     )
+                    if "Book Image" not in full_df.columns:
+                      full_df["Book Image"] = ""
                     update_data(full_df)
                     st.session_state.books_db = full_df
                     st.session_state[f"show_pin_box_{index}"] = False
@@ -560,6 +909,8 @@ if menu == "Browse available books":
                     full_df["Secret Word"] = (
                         full_df["Secret Word"].astype(str).fillna("")
                     )
+                    if "Book Image" not in full_df.columns:
+                      full_df["Book Image"] = ""
                     update_data(full_df)
                     st.session_state.books_db = full_df
                     st.success(
@@ -662,6 +1013,19 @@ if menu == "Browse available books":
                     type="password",
                 )
 
+              # Image update option
+              st.markdown("**Update Book Photo** (optional)")
+              new_image_file = st.file_uploader(
+                  "Upload a new photo of the book",
+                  type=["jpg", "jpeg", "png", "webp"],
+                  key=f"edit_img_{index}",
+              )
+              keep_old_img = st.checkbox(
+                  "Keep existing photo (if any)",
+                  value=True,
+                  key=f"keep_img_{index}",
+              )
+
               update_submitted = st.form_submit_button(
                   "💾 Save All Changes", use_container_width=True
               )
@@ -686,6 +1050,16 @@ if menu == "Browse available books":
                         str(new_secret).strip().lower()
                     )
 
+                  # Handle image
+                  if "Book Image" not in full_df.columns:
+                    full_df["Book Image"] = ""
+                  if new_image_file is not None:
+                    full_df.at[index, "Book Image"] = process_book_image(
+                        new_image_file
+                    )
+                  elif not keep_old_img:
+                    full_df.at[index, "Book Image"] = ""
+
                   full_df["Price (₹)"] = (
                       pd.to_numeric(full_df["Price (₹)"], errors="coerce")
                       .fillna(0)
@@ -695,6 +1069,7 @@ if menu == "Browse available books":
                   full_df["Secret Word"] = (
                       full_df["Secret Word"].astype(str).fillna("")
                   )
+                  full_df["Book Image"] = full_df["Book Image"].astype(str).fillna("")
 
                   update_data(full_df)
                   st.session_state.books_db = full_df
@@ -711,7 +1086,20 @@ if menu == "Browse available books":
 # 2. LIST A BOOK SECTION
 # ==========================================
 elif menu == "List a book for sale":
-  st.header("📝 Sell Your Old Textbooks/reference books")
+  st.markdown(
+      '<div class="section-header"><h2 style="margin:0; color:#145A32;">📝 Sell Your Old Textbooks / Reference Books</h2></div>',
+      unsafe_allow_html=True,
+  )
+
+  st.markdown(
+      """
+      <div style="background: rgba(39,174,96,0.12); border-left: 4px solid #27AE60; 
+                  padding: 0.8rem 1.2rem; border-radius: 0 12px 12px 0; margin-bottom: 1.2rem;">
+        <strong>💡 Tip:</strong> Upload a clear photo of your book — listings with photos get significantly more responses!
+      </div>
+      """,
+      unsafe_allow_html=True,
+  )
 
   with st.form("book_list_form"):
     col1, col2 = st.columns(2)
@@ -751,7 +1139,15 @@ elif menu == "List a book for sale":
           placeholder="e.g., your pet's name or secret phrase",
       )
 
-    submitted = st.form_submit_button("Post Listing")
+    # Book image upload
+    st.markdown("**📸 Book Photo** (highly recommended)")
+    book_image = st.file_uploader(
+        "Upload a clear photo of the book cover / pages",
+        type=["jpg", "jpeg", "png", "webp"],
+        help="Images are automatically resized & compressed for fast loading.",
+    )
+
+    submitted = st.form_submit_button("🚀 Post Listing", use_container_width=True)
     st.caption(
         "⚠️ Note: All listings are monitored. Uploading abusive, plagiarized,"
         " or inappropriate material will result in a permanent ban and reporting"
@@ -780,6 +1176,8 @@ elif menu == "List a book for sale":
       else:
         try:
           current_df = load_data()
+          img_b64 = process_book_image(book_image) if book_image else ""
+
           new_entry = pd.DataFrame([
               {
                   "Status": "Available",
@@ -798,6 +1196,7 @@ elif menu == "List a book for sale":
                   ),
                   "PIN": str(seller_pin).strip(),
                   "Secret Word": str(secret_word).strip().lower(),
+                  "Book Image": img_b64,
               }
           ])
 
@@ -811,6 +1210,9 @@ elif menu == "List a book for sale":
           updated_df["Secret Word"] = (
               updated_df["Secret Word"].astype(str).fillna("")
           )
+          if "Book Image" not in updated_df.columns:
+            updated_df["Book Image"] = ""
+          updated_df["Book Image"] = updated_df["Book Image"].astype(str).fillna("")
 
           update_data(updated_df)
           st.session_state.books_db = updated_df
@@ -818,6 +1220,7 @@ elif menu == "List a book for sale":
           st.success(
               "🎉 Success! Your book has been listed securely with your PIN and"
               " Secret Recovery Word."
+              + (" Photo uploaded successfully!" if img_b64 else "")
           )
           st.balloons()
         except Exception as e:
@@ -827,7 +1230,10 @@ elif menu == "List a book for sale":
 # 3. REVIEWS & FEEDBACK SECTION
 # ==========================================
 elif menu == "App reviews and suggestions":
-  st.header("💬 App Reviews & Modification Suggestions")
+  st.markdown(
+      '<div class="section-header"><h2 style="margin:0; color:#145A32;">💬 App Reviews & Modification Suggestions</h2></div>',
+      unsafe_allow_html=True,
+  )
   st.write(
       "We'd love to hear your thoughts! Let us know how your experience has"
       " been or suggest new features you'd like to see added to this platform."
@@ -855,7 +1261,7 @@ elif menu == "App reviews and suggestions":
           placeholder="Share what works well or what features should be added...",
       )
 
-      review_submitted = st.form_submit_button("Submit Review")
+      review_submitted = st.form_submit_button("Submit Review", use_container_width=True)
 
       if review_submitted:
         if not rev_name.strip() or not rev_text.strip():
@@ -896,19 +1302,25 @@ elif menu == "App reviews and suggestions":
       for idx, r_row in reviews_df.iloc[::-1].iterrows():
         with st.container():
           st.markdown(
-              f"**{r_row.get('Name', 'Anonymous')}** "
-              f"({r_row.get('Department', 'General')}) —"
-              f" *{r_row.get('Timestamp', '')}*"
+              f"""
+              <div class="glass-card" style="padding: 1rem 1.2rem;">
+                <strong>{r_row.get('Name', 'Anonymous')}</strong>
+                <span style="color:#666; font-size:0.9rem;"> ({r_row.get('Department', 'General')}) — {r_row.get('Timestamp', '')}</span><br>
+                <span style="font-size:1.1rem;">{r_row.get('Rating', '')}</span><br>
+                <span style="color:#333;">💭 {r_row.get('Review / Suggestion', '')}</span>
+              </div>
+              """,
+              unsafe_allow_html=True,
           )
-          st.markdown(f"**Rating:** {r_row.get('Rating', '')}")
-          st.write(f"💭 {r_row.get('Review / Suggestion', '')}")
-          st.divider()
 
 # ==========================================
 # 4. FAQ CHATBOT SECTION
 # ==========================================
 elif menu == "FAQ Chatbot":
-  st.header("🤖 PJC Textbook/reference book Exchange Assistant")
+  st.markdown(
+      '<div class="section-header"><h2 style="margin:0; color:#145A32;">🤖 PJC Textbook / Reference Book Exchange Assistant</h2></div>',
+      unsafe_allow_html=True,
+  )
   st.write(
       "Have questions about how to use the platform or looking for a specific"
       " book? Ask our assistant below!"
@@ -921,7 +1333,7 @@ elif menu == "FAQ Chatbot":
             "content": (
                 "Hello! I am your PJC Textbook Exchange guide. How can I help"
                 " you today? You can ask me about listing books, finding"
-                " textbooks, resetting PINs, or contacting sellers."
+                " textbooks, resetting PINs, uploading photos, or contacting sellers."
             ),
         }
     ]
@@ -1062,16 +1474,17 @@ elif menu == "FAQ Chatbot":
             " You can filter listings by department, semester, or search by"
             " title/author. Once you find a book you like, click the **'📱"
             " WhatsApp QR'** button to instantly scan and chat with the seller"
-            " on WhatsApp!"
+            " on WhatsApp! Many listings now also show photos of the actual book."
         )
       elif any(
-          kw in query_lower for kw in ["list", "sell", "upload", "add book"]
+          kw in query_lower for kw in ["list", "sell", "upload", "add book", "photo", "picture", "image"]
       ):
         bot_response = (
             "To list a book for sale, go to the **'List a book for sale'**"
             " section from the sidebar. Fill out your book details, price,"
-            " upload your WhatsApp number/email, and set a 4-digit PIN along"
-            " with a Secret Recovery Word."
+            " upload your WhatsApp number/email, set a 4-digit PIN along"
+            " with a Secret Recovery Word, and **optionally upload a clear photo** of the book."
+            " Photos make your listing much more attractive!"
         )
       elif any(
           kw in query_lower for kw in ["pin", "forgot", "password", "recover"]
@@ -1127,7 +1540,7 @@ elif menu == "FAQ Chatbot":
         bot_response = (
             "I'm not quite sure about that specific query. You can ask me"
             " questions about **what this app is**, **listing books**,"
-            " **recovering your PIN**, **using WhatsApp QR codes**, or"
+            " **uploading photos**, **recovering your PIN**, **using WhatsApp QR codes**, or"
             " **marking books as sold**!"
         )
 
@@ -1138,19 +1551,119 @@ elif menu == "FAQ Chatbot":
       st.markdown(bot_response)
 
 # ==========================================
-# 5. ABOUT SECTION
+# 5. ABOUT SECTION (Attractive Front-end Landing)
 # ==========================================
 else:
-  st.header("ℹ️ About PJC Textbook Exchange")
-  st.write(
-      "The Campus Textbook Exchange Programme helps students of West Bengal to save money by"
-      " reusing books sustainably."
+  # Attractive 3D-style About / Landing
+  st.markdown(
+      """
+      <div class="hero-3d" style="margin-bottom: 2rem;">
+        <div class="hero-title" style="font-size: 2.2rem;">ℹ️ About PJC Textbook Exchange</div>
+        <div class="hero-subtitle" style="font-size: 1.15rem; max-width: 700px;">
+          A student welfare initiative that helps students of West Bengal save money by reusing textbooks & reference books sustainably.
+        </div>
+      </div>
+      """,
+      unsafe_allow_html=True,
+  )
+
+  # Feature cards in 3D style
+  f1, f2, f3 = st.columns(3)
+
+  with f1:
+    st.markdown(
+        """
+        <div class="book-3d-card" style="text-align:center; min-height: 220px;">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;" class="float-anim">📚</div>
+          <h3 style="color:#145A32; margin: 0.3rem 0;">Pass It On</h3>
+          <p style="color:#444; font-size: 0.95rem;">
+            Sell your old semester books to juniors at fair prices and free up your shelf space.
+          </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+  with f2:
+    st.markdown(
+        """
+        <div class="book-3d-card" style="text-align:center; min-height: 220px;">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;" class="float-slow">💰</div>
+          <h3 style="color:#145A32; margin: 0.3rem 0;">Save Money</h3>
+          <p style="color:#444; font-size: 0.95rem;">
+            Buy quality used textbooks directly from seniors — far cheaper than new copies.
+          </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+  with f3:
+    st.markdown(
+        """
+        <div class="book-3d-card" style="text-align:center; min-height: 220px;">
+          <div style="font-size: 3rem; margin-bottom: 0.5rem;" class="float-anim">📱</div>
+          <h3 style="color:#145A32; margin: 0.3rem 0;">Instant Contact</h3>
+          <p style="color:#444; font-size: 0.95rem;">
+            Scan the WhatsApp QR on any listing and chat with the seller in seconds.
+          </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+  st.markdown("<br>", unsafe_allow_html=True)
+
+  # How it works
+  st.markdown(
+      """
+      <div class="section-header"><h3 style="margin:0; color:#145A32;">How It Works</h3></div>
+      """,
+      unsafe_allow_html=True,
+  )
+
+  h1, h2, h3, h4 = st.columns(4)
+  steps = [
+      ("1️⃣", "List or Browse", "Sellers upload book details + photo. Buyers filter by dept / semester."),
+      ("2️⃣", "Secure PIN", "Every listing is protected by a 4-digit PIN + secret recovery word."),
+      ("3️⃣", "WhatsApp Connect", "One-tap QR code opens a pre-filled chat with the seller."),
+      ("4️⃣", "Mark Sold", "Seller marks the book sold with PIN — listing disappears from browse."),
+  ]
+  for col, (emoji, title, desc) in zip([h1, h2, h3, h4], steps):
+    with col:
+      st.markdown(
+          f"""
+          <div class="glass-card" style="text-align:center; min-height: 180px;">
+            <div style="font-size: 2rem;">{emoji}</div>
+            <h4 style="color:#145A32; margin: 0.4rem 0;">{title}</h4>
+            <p style="font-size: 0.88rem; color:#555;">{desc}</p>
+          </div>
+          """,
+          unsafe_allow_html=True,
+      )
+
+  st.markdown("<br>", unsafe_allow_html=True)
+
+  st.markdown(
+      """
+      <div class="glass-card" style="text-align: center;">
+        <p style="font-size: 1.1rem; color: #145A32; margin-bottom: 0.4rem;">
+          <strong>Maintained by Dr. Kisor Mukhopadhyay</strong>
+        </p>
+        <p style="color: #666; margin: 0;">
+          Prabhu Jagatbandhu College • Andul-Mouri, Howrah • Student Welfare Initiative
+        </p>
+      </div>
+      """,
+      unsafe_allow_html=True,
   )
 
 # --- Footer ---
-st.markdown("---")
 st.markdown(
-    "<p style='text-align: center; color: gray;'>Prabhu Jagatbandhu College •"
-    " Student Welfare Initiative</p>",
+    """
+    <div class="custom-footer">
+      Prabhu Jagatbandhu College • Student Welfare Initiative • Textbook Exchange Platform
+    </div>
+    """,
     unsafe_allow_html=True,
 )

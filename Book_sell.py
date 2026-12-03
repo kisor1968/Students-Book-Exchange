@@ -26,7 +26,7 @@ html,body,[class*="css"]{font-family:'Poppins',sans-serif}
 [data-testid="stIconMaterial"],.material-symbols-rounded{font-family:'Material Symbols Rounded' !important}
 h1,h2,h3{font-family:'Playfair Display',serif !important}
 ::selection{background:var(--gold);color:var(--em9)}
-.stApp{color:var(--ink) !important;color-scheme:light;line-height:1.6;background-color:#f6f0e0;background-image:radial-gradient(900px 500px at 8% -5%,rgba(39,174,96,.16),transparent 60%),radial-gradient(800px 500px at 100% 10%,rgba(244,197,66,.18),transparent 60%),linear-gradient(180deg,#fbf7ec,#f1e9d3);background-attachment:fixed}
+.stApp{color:var(--ink) !important;color-scheme:light;line-height:1.6;background-color:#d3e2cf;background-image:repeating-linear-gradient(0deg,rgba(15,81,50,.05) 0 1px,transparent 1px 36px),radial-gradient(900px 520px at 6% -5%,rgba(39,174,96,.30),transparent 62%),radial-gradient(800px 520px at 100% 8%,rgba(244,197,66,.38),transparent 62%),linear-gradient(180deg,#d9e7d4 0%,#c9dcc5 55%,#e3d9b0 100%);background-attachment:fixed}
 [data-testid="stHeader"]{background:transparent !important}
 .block-container{padding-top:2rem;max-width:1200px}
 #MainMenu,footer{visibility:hidden}
@@ -117,20 +117,20 @@ hr{border-color:rgba(15,81,50,.18) !important}
 .tilt{perspective:900px;margin-bottom:1rem}
 .tilt .face{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 .tilt:hover .face{transform:rotateX(5deg) rotateY(-7deg) translateY(-6px);box-shadow:0 26px 46px rgba(11,61,42,.28)}
-.book-3d-card{text-align:center;padding:1.3rem 1.1rem;border-radius:6px 18px 18px 6px;border-left:10px solid var(--em7);background:linear-gradient(145deg,#fffdf7,#f6efdc);box-shadow:0 12px 28px rgba(11,61,42,.14),inset 0 1px 0 #fff}
+.book-3d-card{text-align:center;padding:1.3rem 1.1rem;border-radius:6px 18px 18px 6px;border-left:10px solid var(--em7);background:linear-gradient(145deg,#fffefa,#fbf4e0);box-shadow:0 12px 28px rgba(11,61,42,.14),inset 0 1px 0 #fff}
 .book-3d-card .ico{font-size:2.6rem}
 .book-3d-card h3,.book-3d-card h4{color:var(--em7) !important;margin:.3rem 0}
 .book-3d-card p{color:#4a4a4a;font-size:.93rem;margin:0}
-.glass-card{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border-radius:18px;border:1px solid rgba(15,81,50,.15);box-shadow:0 8px 26px rgba(11,61,42,.1);padding:1.1rem 1.3rem;margin-bottom:1rem;transition:box-shadow .4s,border-color .4s}
+.glass-card{background:rgba(255,254,250,.88);backdrop-filter:blur(12px);border-radius:18px;border:1px solid rgba(15,81,50,.15);box-shadow:0 8px 26px rgba(11,61,42,.1);padding:1.1rem 1.3rem;margin-bottom:1rem;transition:box-shadow .4s,border-color .4s}
 .glass-card:hover{box-shadow:0 16px 36px rgba(11,61,42,.2);border-color:rgba(244,197,66,.8)}
-.welcome{text-align:center;border-radius:16px;padding:1rem 1.5rem;margin-bottom:.8rem;color:var(--em8);font-weight:500;background:linear-gradient(135deg,rgba(15,81,50,.10),rgba(244,197,66,.18));border:1px solid rgba(15,81,50,.2);box-shadow:0 6px 20px rgba(15,81,50,.08)}
+.welcome{text-align:center;border-radius:16px;padding:1rem 1.5rem;margin-bottom:.8rem;color:var(--em8);font-weight:500;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(249,231,159,.55));border:1px solid rgba(15,81,50,.2);box-shadow:0 6px 20px rgba(15,81,50,.08)}
 .section-header{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--em8),var(--em7) 60%,var(--em6));padding:.9rem 1.4rem;border-radius:16px;margin-bottom:1.3rem;border-left:8px solid var(--gold);box-shadow:0 10px 24px rgba(11,61,42,.28);animation:rise .6s both}
 .section-header::after{content:"📖";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);font-size:2rem;opacity:.25}
 .section-header h2,.section-header h3{color:#fff !important;margin:0 !important;font-size:1.5rem !important;text-shadow:0 2px 6px rgba(0,0,0,.3)}
 .section-header p{color:rgba(255,255,255,.9) !important;margin:.3rem 0 0}
 
 /* ---------- listing cards, badges, images ---------- */
-[class*="st-key-book_card_"]{background:linear-gradient(145deg,#fffdf7,#f7f0de);border:1px solid rgba(15,81,50,.15);border-left:8px solid var(--em7);border-radius:8px 18px 18px 8px;padding:1rem 1.2rem;margin-bottom:1rem;box-shadow:0 10px 26px rgba(11,61,42,.12),inset 0 1px 0 #fff;transition:box-shadow .4s,border-color .4s}
+[class*="st-key-book_card_"]{background:linear-gradient(145deg,#fffefa,#fbf4e0);border:1px solid rgba(15,81,50,.28);border-left:8px solid var(--em7);border-radius:8px 18px 18px 8px;padding:1rem 1.2rem;margin-bottom:1rem;box-shadow:0 10px 26px rgba(11,61,42,.12),inset 0 1px 0 #fff;transition:box-shadow .4s,border-color .4s}
 [class*="st-key-book_card_"]:hover{box-shadow:0 18px 40px rgba(11,61,42,.22);border-left-color:var(--gold)}
 [data-testid="stImage"]{perspective:700px}
 [data-testid="stImage"] img{border-radius:12px;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .5s}
@@ -145,11 +145,19 @@ hr{border-color:rgba(15,81,50,.18) !important}
 .stButton>button:hover,[data-testid="stFormSubmitButton"]>button:hover{transform:translateY(-2px);border-color:var(--gold) !important;box-shadow:0 6px 0 rgba(15,81,50,.28),0 14px 22px rgba(15,81,50,.18) !important}
 .stButton>button:active,[data-testid="stFormSubmitButton"]>button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(15,81,50,.3) !important}
 [data-testid="stFormSubmitButton"]>button{background:linear-gradient(135deg,var(--em7),var(--em5)) !important;color:#fff !important;box-shadow:0 4px 0 #083622,0 10px 20px rgba(15,81,50,.3) !important}
-[data-testid="stForm"]{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(244,250,244,.8));backdrop-filter:blur(14px);border-radius:20px;padding:1.6rem;border:1px solid rgba(15,81,50,.18);box-shadow:0 10px 32px rgba(15,81,50,.1),inset 0 1px 0 rgba(255,255,255,.7)}
+[data-testid="stForm"]{background:linear-gradient(145deg,rgba(255,254,250,.96),rgba(251,244,224,.92));backdrop-filter:blur(14px);border-radius:20px;padding:1.6rem;border:1px solid rgba(15,81,50,.18);box-shadow:0 10px 32px rgba(15,81,50,.1),inset 0 1px 0 rgba(255,255,255,.7)}
 .stApp input,.stApp textarea,.stApp [data-baseweb="select"]>div{background-color:#fff !important;color:var(--ink) !important;border-radius:10px !important}
 .stApp input:focus,.stApp textarea:focus{box-shadow:0 0 0 3px rgba(244,197,66,.55) !important}
 [data-testid="stAlert"]{border-radius:14px !important;border-left-width:5px !important}
 [data-testid="stChatMessage"]{border-radius:16px !important;background:rgba(255,255,255,.8) !important;border:1px solid rgba(15,81,50,.12);box-shadow:0 6px 18px rgba(11,61,42,.08);margin-bottom:.6rem;color:var(--ink)}
+
+.block-container [data-testid="stExpander"]{background:linear-gradient(145deg,#fffefa,#fbf4e0) !important;border:1px solid rgba(15,81,50,.28) !important;border-left:6px solid var(--em7) !important;border-radius:6px 14px 14px 6px !important;box-shadow:0 6px 16px rgba(11,61,42,.10);margin-bottom:.6rem;transition:box-shadow .3s,border-left-color .3s}
+.block-container [data-testid="stExpander"]:hover{box-shadow:0 12px 26px rgba(11,61,42,.2);border-left-color:var(--gold) !important}
+.block-container [data-testid="stExpander"] summary,.block-container [data-testid="stExpander"] summary p{color:var(--em7) !important;font-weight:600 !important}
+.block-container [data-testid="stExpander"] [data-testid="stMarkdownContainer"] p{color:var(--ink)}
+.block-container h3{color:var(--em8) !important;margin-top:1.1rem !important}
+.block-container .section-header h3{color:#fff !important;margin-top:0 !important}
+.block-container .book-3d-card h3{color:var(--em7) !important;margin-top:.3rem !important}
 
 /* ---------- sidebar ---------- */
 [data-testid="stSidebar"]{background:linear-gradient(175deg,#06281b 0%,#0b3d2a 30%,#0f5132 65%,#1e8449 100%) !important;border-right:none !important;box-shadow:4px 0 24px rgba(6,40,27,.35)}
@@ -269,7 +277,7 @@ def set_background(image_file):
     with open(image_file, "rb") as f:
       encoded_string = base64.b64encode(f.read()).decode()
     st.markdown(
-        "<style>.stApp{background-image:linear-gradient(rgba(251,247,236,.90),rgba(251,247,236,.90)),"
+        "<style>.stApp{background-image:linear-gradient(rgba(205,224,200,.80),rgba(205,224,200,.80)),"
         f'url("data:image/jpeg;base64,{encoded_string}") !important;background-size:cover !important;'
         "background-position:center !important;background-attachment:fixed !important}</style>",
         unsafe_allow_html=True,
@@ -505,7 +513,7 @@ NAV_ICONS = {
     "Browse available books": "📖 ",
     "List a book for sale": "📝 ",
     "App reviews and suggestions": "💬 ",
-    "FAQ Chatbot": "🤖 ",
+    "Frequently Asked Questions": "❓ ",
 }
 menu = st.sidebar.radio(
     "Go to",
@@ -514,7 +522,7 @@ menu = st.sidebar.radio(
         "Browse available books",
         "List a book for sale",
         "App reviews and suggestions",
-        "FAQ Chatbot",
+        "Frequently Asked Questions",
     ],
     format_func=lambda x: NAV_ICONS.get(x, "") + x,
 )
@@ -541,8 +549,8 @@ with st.sidebar.expander("How to Use This App", expanded=False):
     * Enter your 4-digit PIN to confirm.
     * Forgot your PIN? Click **🔄 Forgot PIN?** and use your Secret Recovery Word to generate a new one.
     
-    **4. Ask the Assistant**
-    * Head over to the **FAQ Chatbot** tab if you have questions about available stock or app features!
+    **4. Read the FAQs**
+    * Open the **Frequently Asked Questions** tab for quick answers about listing, photos, PINs and more!
     """)
 
 # --- Header Section with Logo + 3D Book-Exchange Hero ---
@@ -1288,241 +1296,70 @@ elif menu == "App reviews and suggestions":
           )
 
 # ==========================================
-# 4. FAQ CHATBOT SECTION
+# 4. FREQUENTLY ASKED QUESTIONS
 # ==========================================
-elif menu == "FAQ Chatbot":
+elif menu == "Frequently Asked Questions":
   st.markdown(
-      '<div class="section-header"><h2 style="margin:0; color:#145A32;">🤖 PJC Textbook / Reference Book Exchange Assistant</h2></div>',
+      _h("""<div class="section-header"><h2>❓ Frequently Asked Questions</h2>
+      <p>Quick answers about buying, selling and managing books on the PJC Textbook Exchange.</p></div>"""),
       unsafe_allow_html=True,
   )
-  st.write(
-      "Have questions about how to use the platform or looking for a specific"
-      " book? Ask our assistant below!"
+
+  faq_groups = [
+      ("🏛️ About the platform", [
+          ("What is the PJC Textbook Exchange Platform?",
+           "It is a student welfare initiative maintained by **Prabhu Jagatbandhu College**. It helps students pass down their old textbooks and reference books to juniors at affordable prices, or buy what they need directly from seniors, sustainably."),
+          ("Who maintains it and where is the college?",
+           "The platform is maintained by **Prabhu Jagatbandhu College** (Andul-Mouri, Howrah, Pin-711302) as a student welfare initiative managed by **Dr. Kisor Mukhopadhyay**."),
+          ("How many departments are covered?",
+           f"There are **{len(departments_list)} departments** listed on the platform, covering Science, Arts, Commerce and professional courses like BBA and Law. You can see them all when listing or filtering books."),
+      ]),
+      ("📖 Buying a book", [
+          ("How do I find and buy a book?",
+           "Open **Browse available books** from the sidebar. Filter listings by department or semester, or search by title or author. When you find a book you like, use the **📱 WhatsApp QR** button to contact the seller."),
+          ("How do I contact a seller?",
+           "Click the **📱 WhatsApp QR** button next to any listing. It generates a QR code with a pre-filled message. Scan it with your phone camera to chat directly with the seller on WhatsApp."),
+          ("Can I see what the book actually looks like?",
+           "Many listings include a photo of the actual book. Sellers upload these themselves, so look for the picture on the left of each listing."),
+      ]),
+      ("📝 Selling a book", [
+          ("How do I list a book for sale?",
+           "Go to **List a book for sale** in the sidebar. Fill in your book details and price, add your WhatsApp number or email, set a 4-digit PIN with a Secret Recovery Word, and optionally upload a clear photo of the book."),
+          ("Is a photo required?",
+           "No, a photo is optional, but a clear photo makes your listing much more attractive to buyers."),
+          ("Why do I need a PIN and a Secret Recovery Word?",
+           "They protect your listing. Only someone who knows the 4-digit PIN can edit your listing or mark it as sold. The Secret Recovery Word lets you get a new PIN if you forget it."),
+      ]),
+      ("🔐 Managing your listing", [
+          ("I forgot my PIN. What should I do?",
+           "Go to **Browse available books**, click **Mark as Sold** or **Edit Listing** on your book, and then click **🔄 Forgot PIN?**. Enter your Secret Recovery Word and a new PIN is generated automatically."),
+          ("How do I mark a book as sold?",
+           "In **Browse available books**, click **Mark as Sold** on your listing and enter your 4-digit seller PIN. The listing is then updated and no longer shows as available."),
+          ("How do I change the details or photo of my listing?",
+           "Click **Edit Listing** on your post in **Browse available books** and enter your 4-digit PIN to confirm. You can then update the details and photo."),
+      ]),
+      ("🤝 Community", [
+          ("What are the community rules?",
+           "All listings are monitored. Abusive, plagiarized or inappropriate material is not allowed and may lead to a permanent ban and reporting to college authorities."),
+          ("How can I give feedback or suggest an improvement?",
+           "Open **App reviews and suggestions** from the sidebar to rate the app and share your ideas with the community."),
+      ]),
+  ]
+
+  first = True
+  for group_title, items in faq_groups:
+    st.markdown(f"### {group_title}")
+    for question, answer in items:
+      with st.expander(question, expanded=first):
+        st.markdown(answer)
+      first = False
+
+  st.markdown(
+      _h("""<div class="glass-card" style="text-align: center; margin-top: 1.2rem;">
+        <p style="margin: 0; color: #145A32;"><strong>Still have a question?</strong>
+        Share it on the <em>App reviews and suggestions</em> page and it will reach the platform maintainers.</p></div>"""),
+      unsafe_allow_html=True,
   )
-
-  if "chatbot_messages" not in st.session_state:
-    st.session_state.chatbot_messages = [
-        {
-            "role": "assistant",
-            "content": (
-                "Hello! I am your PJC Textbook Exchange guide. How can I help"
-                " you today? You can ask me about listing books, finding"
-                " textbooks, resetting PINs, uploading photos, or contacting sellers."
-            ),
-        }
-    ]
-
-  for message in st.session_state.chatbot_messages:
-    with st.chat_message(message["role"]):
-      st.markdown(message["content"])
-
-  if user_query := st.chat_input(
-      "Ask a question (e.g., 'How do I reset my PIN?')"
-  ):
-    st.session_state.chatbot_messages.append(
-        {"role": "user", "content": user_query}
-    )
-    with st.chat_message("user"):
-      st.markdown(user_query)
-
-    query_lower = user_query.lower()
-    bot_response = ""
-
-    # --- DYNAMIC INVENTORY CHECK ---
-    is_inventory_query = any(
-        kw in query_lower
-        for kw in [
-            "available",
-            "stock",
-            "have",
-            "list",
-            "book for",
-            "physics",
-            "chemistry",
-            "mathematics",
-            "sem",
-            "semester",
-            "find",
-            "search",
-        ]
-    )
-
-    if is_inventory_query:
-      try:
-        live_df = load_data()
-        available_books = live_df[
-            live_df["Status"].astype(str).str.lower() == "available"
-        ]
-
-        matched_books = pd.DataFrame(columns=available_books.columns)
-        stop_words = {
-            "do",
-            "you",
-            "have",
-            "any",
-            "book",
-            "books",
-            "the",
-            "a",
-            "an",
-            "is",
-            "for",
-        }
-        keywords = [
-            w for w in query_lower.split() if w not in stop_words and len(w) > 2
-        ]
-
-        if keywords:
-          pattern = "|".join(keywords)
-          matched_books = available_books[
-              available_books["Title"]
-              .astype(str)
-              .str.lower()
-              .str.contains(pattern, na=False)
-              | available_books["Department"]
-              .astype(str)
-              .str.lower()
-              .str.contains(pattern, na=False)
-              | available_books["Author"]
-              .astype(str)
-              .str.lower()
-              .str.contains(pattern, na=False)
-          ]
-
-        if matched_books.empty:
-          bot_response = (
-              "I checked our active inventory, but I couldn't find any books"
-              " matching your request right now. You can check the **'Browse"
-              " available books'** page to see all active listings!"
-          )
-        else:
-          bot_response = (
-              f"Yes! Here are **{len(matched_books)} matching book(s)**"
-              " currently available in our inventory:\n\n"
-          )
-          for _, b_row in matched_books.head(5).iterrows():
-            bot_response += f"- **{b_row['Title']}** by *{b_row['Author']}* ({b_row['Department']}, {b_row['Semester']}) — **₹{b_row['Price (₹)']}** [Contact: `{b_row['Contact (WhatsApp/Email)']}`]\n"
-          if len(matched_books) > 5:
-            bot_response += (
-                "\n*(Showing top 5 matches. Visit 'Browse available books' to"
-                " see more!)*"
-            )
-      except Exception:
-        bot_response = (
-            "I tried fetching the live inventory but encountered an error."
-            " Please check the **'Browse available books'** section directly!"
-        )
-
-    # --- STANDARD FAQ MATCHING ---
-    if not bot_response:
-      if any(
-          kw in query_lower
-          for kw in [
-              "purpose",
-              "what is",
-              "about",
-              "app do",
-              "platform",
-              "exchange",
-              "use it",
-              "how can i use",
-          ]
-      ):
-        bot_response = (
-            "The **PJC Textbook/reference book Exchange Platform** is a student welfare"
-            " initiative maintained by Prabhu Jagatbandhu College. It helps"
-            " students pass down their old textbooks/reference books to juniors at affordable"
-            " prices or buy what they need directly from seniors sustainably!"
-        )
-      elif any(
-          kw in query_lower
-          for kw in [
-              "buy",
-              "purchase",
-              "get a book",
-              "browse",
-          ]
-      ):
-        bot_response = (
-            "To buy a book, go to **'Browse available books'** from the sidebar."
-            " You can filter listings by department, semester, or search by"
-            " title/author. Once you find a book you like, click the **'📱"
-            " WhatsApp QR'** button to instantly scan and chat with the seller"
-            " on WhatsApp! Many listings now also show photos of the actual book."
-        )
-      elif any(
-          kw in query_lower for kw in ["list", "sell", "upload", "add book", "photo", "picture", "image"]
-      ):
-        bot_response = (
-            "To list a book for sale, go to the **'List a book for sale'**"
-            " section from the sidebar. Fill out your book details, price,"
-            " upload your WhatsApp number/email, set a 4-digit PIN along"
-            " with a Secret Recovery Word, and **optionally upload a clear photo** of the book."
-            " Photos make your listing much more attractive!"
-        )
-      elif any(
-          kw in query_lower for kw in ["pin", "forgot", "password", "recover"]
-      ):
-        bot_response = (
-            "If you forgot your 4-digit PIN to mark a book as sold or edit it,"
-            " go to **'Browse available books'**, click on your book's"
-            " **'Mark as Sold'** or **'Edit Listing'** button, and click on"
-            " **'🔄 Forgot PIN?'**. Enter your Secret Recovery Word to"
-            " automatically generate a new PIN!"
-        )
-      elif any(
-          kw in query_lower for kw in ["whatsapp", "chat", "contact", "qr"]
-      ):
-        bot_response = (
-            "When browsing books, you can click the **'📱 WhatsApp QR'** button"
-            " next to any listing. It will generate a custom QR code containing"
-            " a pre-filled message that you can scan with your phone camera to"
-            " chat directly with the seller on WhatsApp."
-        )
-      elif any(
-          kw in query_lower for kw in ["sold", "remove", "status", "delete"]
-      ):
-        bot_response = (
-            "To mark a book as sold, navigate to **'Browse available"
-            " books'**, click **'Mark as Sold'** on your listing, and enter your"
-            " 4-digit seller PIN to securely update its status."
-        )
-      elif any(
-          kw in query_lower
-          for kw in [
-              "department",
-              "departments",
-              "streams",
-              "subjects",
-              "how many",
-          ]
-      ):
-        bot_response = (
-            f"There are **{len(departments_list)} departments** listed on the"
-            " platform, covering Science, Arts, Commerce, and professional"
-            " courses like BBA and Law. You can view them all when listing or"
-            " filtering books!"
-        )
-      elif any(kw in query_lower for kw in ["college", "prabhu", "pjc", "where"]):
-        bot_response = (
-            "This platform is maintained by **Prabhu Jagatbandhu College**"
-            " (Andul-Mouri, Howrah, Pin-711302) as a student welfare initiative"
-            " managed by Dr. Kisor Mukhopadhyay to help students pass down"
-            " books sustainably."
-        )
-      else:
-        bot_response = (
-            "I'm not quite sure about that specific query. You can ask me"
-            " questions about **what this app is**, **listing books**,"
-            " **uploading photos**, **recovering your PIN**, **using WhatsApp QR codes**, or"
-            " **marking books as sold**!"
-        )
-
-    st.session_state.chatbot_messages.append(
-        {"role": "assistant", "content": bot_response}
-    )
-    with st.chat_message("assistant"):
-      st.markdown(bot_response)
 
 # ==========================================
 # 5. ABOUT SECTION (Attractive Front-end Landing)

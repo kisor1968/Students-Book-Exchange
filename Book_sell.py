@@ -241,8 +241,8 @@ def hero_html(compact=False):
       <div class="hero-text">
         {kicker}
         <div class="hero-title">Gyaan Setu</div>
-        <div class="hero-subtitle">Textbook Exchange Platform &bull; Maintained by</div>
-        <div class="hero-college">Prabhu Jagatbandhu College</div>
+        <div class="hero-subtitle">Textbook Exchange Platform &bull; Developed and Maintained by</div>
+        <div class="hero-college">SDr. Kisor Mukhopadhyay, Associate Professor, Prabhu Jagatbandhu College</div>
         <div class="hero-location">Andul-Mouri, Howrah • Pin-711302 &nbsp;|&nbsp; Campus Textbook Exchange Programme</div>
       </div>
       {big}
@@ -305,8 +305,8 @@ I18N_DATA = r"""
 # Format:  English ||| Bengali ||| Hindi      ("= " prefix = whole-string match only)
 Gyaan Setu ||| জ্ঞান সেতু ||| ज्ञान सेतु
 Textbook Exchange Platform ||| পাঠ্যপুস্তক বিনিময় মঞ্চ ||| पाठ्यपुस्तक विनिमय मंच
-Maintained by ||| পরিচালনায় ||| संचालन
-Prabhu Jagatbandhu College ||| প্রভু জগদ্বন্ধু কলেজ ||| प्रभु जगद्बंधु कॉलेज
+Developed & Maintained by ||| পরিচালনায় ||| संचालन
+Dr. Kisor Mukhopadhyay, Associate Professor, Prabhu Jagatbandhu College ||| ডঃ কিশোর মুখোপাধ্যায়, অ্যাসোসিয়েট প্রফেসর, প্রভু জগদ্বন্ধু কলেজ ||| प्रभु जगद्बंधु कॉलेज
 Andul-Mouri ||| আন্দুল-মৌড়ি ||| आंदुल-मौड़ी
 Pin-711302 ||| পিন-৭১১৩০২ ||| पिन-711302
 Campus Textbook Exchange Programme ||| ক্যাম্পাস পাঠ্যপুস্তক বিনিময় কর্মসূচি ||| कैंपस पाठ्यपुस्तक विनिमय कार्यक्रम

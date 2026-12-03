@@ -241,8 +241,9 @@ def hero_html(compact=False):
       <div class="hero-text">
         {kicker}
         <div class="hero-title">Gyaan Setu</div>
-        <div class="hero-subtitle">Textbook Exchange Platform &bull; Developed and Maintained by</div>
-        <div class="hero-college">SDr. Kisor Mukhopadhyay, Associate Professor, Prabhu Jagatbandhu College</div>
+        <div class="hero-subtitle">Textbook Exchange Platform</div>
+        <div class="hero-subtitle" style="margin-top:.15rem">Developed &amp; maintained by <b style="color:#f9e79f">Dr. Kisor Mukhopadhyay</b>, Associate Professor</div>
+        <div class="hero-college">Prabhu Jagatbandhu College</div>
         <div class="hero-location">Andul-Mouri, Howrah • Pin-711302 &nbsp;|&nbsp; Campus Textbook Exchange Programme</div>
       </div>
       {big}
@@ -305,8 +306,8 @@ I18N_DATA = r"""
 # Format:  English ||| Bengali ||| Hindi      ("= " prefix = whole-string match only)
 Gyaan Setu ||| জ্ঞান সেতু ||| ज्ञान सेतु
 Textbook Exchange Platform ||| পাঠ্যপুস্তক বিনিময় মঞ্চ ||| पाठ्यपुस्तक विनिमय मंच
-Developed & Maintained by ||| পরিচালনায় ||| संचालन
-Dr. Kisor Mukhopadhyay, Associate Professor, Prabhu Jagatbandhu College ||| ডঃ কিশোর মুখোপাধ্যায়, অ্যাসোসিয়েট প্রফেসর, প্রভু জগদ্বন্ধু কলেজ ||| प्रभु जगद्बंधु कॉलेज
+Maintained by ||| পরিচালনায় ||| संचालन
+Prabhu Jagatbandhu College ||| প্রভু জগদ্বন্ধু কলেজ ||| प्रभु जगद्बंधु कॉलेज
 Andul-Mouri ||| আন্দুল-মৌড়ি ||| आंदुल-मौड़ी
 Pin-711302 ||| পিন-৭১১৩০২ ||| पिन-711302
 Campus Textbook Exchange Programme ||| ক্যাম্পাস পাঠ্যপুস্তক বিনিময় কর্মসূচি ||| कैंपस पाठ्यपुस्तक विनिमय कार्यक्रम
@@ -595,6 +596,9 @@ Use this text ||| এই লেখাটি ব্যবহার করুন |
 Text placed in the form below. ||| লেখাটি নিচের ফর্মে বসানো হয়েছে। ||| पाठ नीचे के फ़ॉर्म में भर दिया गया है।
 Could not reach the online conversion service. You can still type directly in the form fields. ||| অনলাইন রূপান্তর পরিষেবায় পৌঁছানো যায়নি। আপনি সরাসরি ফর্মের ঘরেই লিখতে পারেন। ||| ऑनलाइन रूपांतरण सेवा तक नहीं पहुँच सके। आप सीधे फ़ॉर्म के फ़ील्ड में लिख सकते हैं।
 Suggestions come from Google's online tools. Please check the spelling before posting. ||| প্রস্তাবগুলি গুগলের অনলাইন টুল থেকে আসে। পোস্ট করার আগে বানান দেখে নিন। ||| सुझाव गूगल के ऑनलाइन टूल से आते हैं। पोस्ट करने से पहले वर्तनी जाँच लें।
+Developed &amp; maintained by ||| নির্মাণ ও পরিচালনায় ||| विकसित एवं संचालित:
+Developed & maintained by ||| নির্মাণ ও পরিচালনায় ||| विकसित एवं संचालित:
+Associate Professor ||| সহযোগী অধ্যাপক ||| एसोसिएट प्रोफ़ेसर
 """
 
 _LANG_OPTIONS = ["English", "বাংলা", "हिन्दी"]
@@ -1931,7 +1935,7 @@ else:
   st.markdown("<br>", unsafe_allow_html=True)
   st.markdown(
       _h("""<div class="glass-card" style="text-align: center;">
-        <p style="font-size: 1.1rem; color: #145A32; margin-bottom: 0.4rem;"><strong>Maintained by Dr. Kisor Mukhopadhyay</strong></p>
+        <p style="font-size: 1.1rem; color: #145A32; margin-bottom: 0.4rem;"><strong>Developed &amp; maintained by Dr. Kisor Mukhopadhyay, Associate Professor</strong></p>
         <p style="color: #666; margin: 0;">Prabhu Jagatbandhu College • Andul-Mouri, Howrah • Student Welfare Initiative</p>
       </div>"""),
       unsafe_allow_html=True,

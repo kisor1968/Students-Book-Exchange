@@ -180,6 +180,13 @@ hr{border-color:rgba(15,81,50,.18) !important}
 
 .ta-out{font-size:1.25rem;font-weight:500;padding:.7rem 1rem;margin:.2rem 0 .6rem;border-radius:12px;background:#fffefa;border:2px dashed var(--em6);color:var(--em8);min-height:2.4rem;word-break:break-word}
 
+@keyframes tileflip{from{transform:rotateX(-90deg);opacity:0}to{transform:rotateX(0);opacity:1}}
+.visitors{text-align:center;margin:1.6rem auto 0;padding:1.1rem 1rem 1rem;max-width:520px;border-radius:22px;background:linear-gradient(160deg,#06281b,#0f5132);box-shadow:0 18px 40px rgba(6,40,27,.35),inset 0 0 0 1px rgba(249,231,159,.3)}
+.v-label{color:var(--gold2);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-bottom:.6rem}
+.v-digits{display:flex;justify-content:center;gap:.35rem;perspective:600px}
+.v-digits span{width:2.3rem;height:3.1rem;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display','Noto Serif Bengali','Noto Serif Devanagari',serif;font-weight:800;font-size:1.9rem;color:var(--gold);border-radius:8px;background:linear-gradient(180deg,#0b3d2a 0 49%,#06281b 50% 100%);box-shadow:0 5px 0 #021710,inset 0 1px 0 rgba(255,255,255,.18);animation:tileflip .7s cubic-bezier(.2,.8,.2,1) both}
+.v-sub{color:rgba(255,255,255,.85);font-size:.85rem;margin-top:.8rem}
+
 /* ---------- footer shelf ---------- */
 .custom-footer{text-align:center;color:var(--em7);font-size:.9rem;font-weight:500;padding:1rem 0 .5rem;margin-top:2.2rem}
 .shelf{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:74px;border-bottom:9px solid #7a4e1d;border-radius:0 0 6px 6px;box-shadow:0 8px 14px rgba(0,0,0,.15)}
@@ -599,6 +606,9 @@ Suggestions come from Google's online tools. Please check the spelling before po
 Developed &amp; maintained by ||| নির্মাণ ও পরিচালনায় ||| विकसित एवं संचालित:
 Developed & maintained by ||| নির্মাণ ও পরিচালনায় ||| विकसित एवं संचालित:
 Associate Professor ||| সহযোগী অধ্যাপক ||| एसोसिएट प्रोफ़ेसर
+Visitors ||| দর্শনার্থী ||| आगंतुक
+You are visitor number ||| আপনি দর্শনার্থী নম্বর ||| आप आगंतुक संख्या
+Thank you for visiting Gyaan Setu! ||| জ্ঞান সেতু দেখতে আসার জন্য ধন্যবাদ! ||| ज्ञान सेतु पर आने के लिए धन्यवाद!
 """
 
 _LANG_OPTIONS = ["English", "বাংলা", "हिन्दी"]
@@ -903,6 +913,44 @@ def contains_profanity(text):
     if word in text_lower:
       return True
   return False
+
+
+# --- Visitor counter: one visit per browser session, stored in a "Visitors" worksheet ---
+VISITOR_COUNT_OFFSET = 0  # add earlier visits here if you already have a count from before this feature
+
+
+def register_visit_and_get_total():
+  """Records this session once (a timestamp row) and returns the running total, or None if unavailable."""
+  if "visit_total" in st.session_state:
+    return st.session_state["visit_total"]
+  try:
+    client = get_gspread_client()
+    spreadsheet_url = "https://docs.google.com/spreadsheets/d/1nOYLY09PtuhZYuAEKED8Y5jSKTz1e4Bulh4mWtEsJbY/edit?gid=0#gid=0"
+    book = client.open_by_url(spreadsheet_url)
+    try:
+      sheet = book.worksheet("Visitors")
+    except gspread.WorksheetNotFound:
+      sheet = book.add_worksheet(title="Visitors", rows=1000, cols=2)
+      sheet.append_row(["Visit time (IST)"])
+    sheet.append_row([datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %H:%M:%S")])
+    total = max(len(sheet.col_values(1)) - 1, 0) + VISITOR_COUNT_OFFSET
+    st.session_state["visit_total"] = total
+    return total
+  except Exception:
+    return None  # the counter simply stays hidden if the sheet cannot be reached
+
+
+def visitor_counter_html(total):
+  """Odometer-style 3D counter; digits follow the chosen language (Bengali / Devanagari numerals)."""
+  lang = st.session_state.get("lang_value", "English")
+  digit_map = {"বাংলা": "০১২৩৪৫৬৭৮৯", "हिन्दी": "०१२३४५६७८९"}.get(lang)
+  text = str(total).zfill(6)
+  shown = "".join(digit_map[int(c)] if digit_map else c for c in text)
+  tiles = "".join(f'<span style="animation-delay:{i * 0.12}s">{c}</span>' for i, c in enumerate(shown))
+  return _h(
+      f'<div class="visitors"><div class="v-label">👁️ Visitors</div><div class="v-digits">{tiles}</div>'
+      '<div class="v-sub">Thank you for visiting Gyaan Setu!</div></div>'
+  )
 
 
 def process_book_image(uploaded_file):
@@ -1940,6 +1988,10 @@ else:
       </div>"""),
       unsafe_allow_html=True,
   )
+
+  visitor_total = register_visit_and_get_total()
+  if visitor_total is not None:
+    st.markdown(visitor_counter_html(visitor_total), unsafe_allow_html=True)
 
 
 # --- Footer: a little bookshelf with books that take turns leaning out ---

@@ -17,537 +17,270 @@ st.set_page_config(
 )
 
 
+# --- Global 3D "Midnight Library" theme (appearance only; no feature logic here) ---
+THEME_CSS = r"""
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--em9:#06281b;--em8:#0b3d2a;--em7:#0f5132;--em6:#1e8449;--em5:#27ae60;--gold:#f4c542;--gold2:#f9e79f;--ink:#1d2b24}
+html{scroll-behavior:smooth}
+html,body,[class*="css"]{font-family:'Poppins',sans-serif}
+[data-testid="stIconMaterial"],.material-symbols-rounded{font-family:'Material Symbols Rounded' !important}
+h1,h2,h3{font-family:'Playfair Display',serif !important}
+::selection{background:var(--gold);color:var(--em9)}
+.stApp{color:var(--ink) !important;color-scheme:light;line-height:1.6;background-color:#f6f0e0;background-image:radial-gradient(900px 500px at 8% -5%,rgba(39,174,96,.16),transparent 60%),radial-gradient(800px 500px at 100% 10%,rgba(244,197,66,.18),transparent 60%),linear-gradient(180deg,#fbf7ec,#f1e9d3);background-attachment:fixed}
+[data-testid="stHeader"]{background:transparent !important}
+.block-container{padding-top:2rem;max-width:1200px}
+#MainMenu,footer{visibility:hidden}
+[data-testid="stWidgetLabel"] p,.stApp label p{color:var(--ink) !important;font-weight:500}
+.stCaption,[data-testid="stCaption"]{color:#1a5c35 !important}
+hr{border-color:rgba(15,81,50,.18) !important}
+
+/* ---------- keyframes ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.5em)}}
+@keyframes pulse{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+@keyframes ringspin{to{transform:rotateY(360deg)}}
+@keyframes tumble{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+@keyframes coinspin{to{transform:rotateY(360deg)}}
+@keyframes heroSpin{from{transform:rotateX(-10deg) rotateY(0)}to{transform:rotateX(-10deg) rotateY(360deg)}}
+@keyframes ringturn{from{transform:translateY(-.6rem) rotateX(-12deg) rotateY(0)}to{transform:translateY(-.6rem) rotateX(-12deg) rotateY(360deg)}}
+@keyframes gridmove{to{background-position:0 1.1em,0 0}}
+@keyframes lean{0%,78%,100%{transform:none}88%{transform:translateY(-12px) rotate(-4deg)}}
+@keyframes flylr{0%{transform:translate(0,.6em) scale(.1)}12%{transform:translate(calc(var(--dist)*.12),-1em) scale(.95)}50%{transform:translate(calc(var(--dist)*.5),-1.8em) scale(1.3)}88%{transform:translate(calc(var(--dist)*.88),-1em) scale(.95)}100%{transform:translate(var(--dist),.6em) scale(.1)}}
+@keyframes flyrl{0%{transform:translate(0,.4em) scale(.1)}12%{transform:translate(calc(var(--dist)*-.12),1em) scale(.9)}50%{transform:translate(calc(var(--dist)*-.5),1.4em) scale(1.2)}88%{transform:translate(calc(var(--dist)*-.88),1em) scale(.9)}100%{transform:translate(calc(var(--dist)*-1),.4em) scale(.1)}}
+.float-anim{animation:bob 5s ease-in-out infinite}
+.float-slow{animation:bob 7s ease-in-out infinite}
+
+/* ---------- reusable 3D book (pure CSS box) ---------- */
+.bk{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d}
+.bk>div{position:absolute;box-sizing:border-box}
+.bk .f{inset:0;transform:translateZ(calc(var(--d)/2));background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 .08em rgba(244,197,66,.7),inset .35em 0 .5em rgba(0,0,0,.28);border-radius:.1em .25em .25em .1em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;text-align:center;padding:.3em;overflow:hidden}
+.bk .f span{font-size:calc(var(--w)*.3);line-height:1}
+.bk .f em{font-style:normal;font-family:'Playfair Display',serif;font-weight:700;font-size:calc(var(--w)*.115);line-height:1.15;color:var(--gold2)}
+.bk .k{inset:0;transform:translateZ(calc(var(--d)/-2)) rotateY(180deg);background:linear-gradient(135deg,var(--c2),var(--c1))}
+.bk .s{width:var(--d);height:100%;left:0;top:0;margin-left:calc(var(--d)/-2);transform:rotateY(-90deg);background:linear-gradient(90deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bk .s em{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:calc(var(--d)*.42);color:var(--gold2);font-weight:600;letter-spacing:.06em;white-space:nowrap}
+.bk .p{width:var(--d);height:100%;left:100%;top:0;margin-left:calc(var(--d)/-2);transform:rotateY(90deg);background:repeating-linear-gradient(0deg,#fffdf5 0 2px,#e6dab9 2px 3px)}
+.bk .t,.bk .u{width:100%;height:var(--d);left:0;margin-top:calc(var(--d)/-2);background:repeating-linear-gradient(90deg,#fffdf5 0 2px,#e6dab9 2px 3px)}
+.bk .t{top:0;transform:rotateX(90deg)}
+.bk .u{top:100%;transform:rotateX(-90deg)}
+
+/* ---------- hero with the book-exchange stage ---------- */
+.hero-3d{position:relative;overflow:hidden;border-radius:26px;padding:1.6rem 1.8rem 0;margin-bottom:1.4rem;color:#fff;background:radial-gradient(700px 260px at 85% 0%,rgba(244,197,66,.30),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(39,174,96,.40),transparent 60%),linear-gradient(135deg,#06281b,#0b3d2a 45%,#0f5132);box-shadow:0 24px 60px rgba(6,40,27,.45),inset 0 0 0 1px rgba(249,231,159,.25);animation:rise .8s both}
+.hero-3d::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:5;background:linear-gradient(90deg,#f4c542,#27ae60,#f4c542);background-size:200% 100%;animation:shimmer 4s linear infinite}
+.sky{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 35% 12%,#f9e79f,transparent),radial-gradient(1.5px 1.5px at 58% 30%,#fff,transparent),radial-gradient(1px 1px at 78% 18%,#fff,transparent),radial-gradient(2px 2px at 92% 40%,#f9e79f,transparent),radial-gradient(1px 1px at 24% 46%,#fff,transparent);animation:twinkle 4s ease-in-out infinite}
+.hero-text{position:relative;z-index:3;max-width:64%}
+.hero-kicker{display:inline-block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(249,231,159,.4);border-radius:50px;padding:.2rem .8rem;margin-bottom:.6rem;background:rgba(255,255,255,.06)}
+.hero-title{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:800;line-height:1.15;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.4)}
+.hero-subtitle{color:rgba(255,255,255,.9);margin-top:.5rem;font-size:1rem}
+.hero-college{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero-location{color:rgba(255,255,255,.85);font-size:.88rem;margin-top:.2rem}
+.hero-book-wrap{position:absolute;right:7%;top:1.4rem;perspective:900px;z-index:2;animation:bob 5s ease-in-out infinite;font-size:16px}
+.hero-book{--w:112px;--h:156px;--d:34px;animation:heroSpin 16s linear infinite}
+.stage{position:relative;height:11em;font-size:16px;margin:0 -1.8rem;container-type:inline-size;--dist:calc(100vw - 30em)}
+@supports (width:1cqw){.stage{--dist:calc(100cqw - 12.8em)}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:5.5em;background:linear-gradient(rgba(244,197,66,.35) 1px,transparent 1px) 0 0/100% 1.1em,linear-gradient(90deg,rgba(244,197,66,.3) 1px,transparent 1px) 0 0/2.6em 100%;transform:perspective(18em) rotateX(62deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent);animation:gridmove 2s linear infinite}
+.gate{position:absolute;left:50%;bottom:1.6em;width:7.4em;height:7.4em;margin-left:-3.7em;perspective:30em;z-index:1}
+.gate i{position:absolute;inset:0;border-radius:50%;border:.2em solid var(--gold);box-shadow:0 0 1.2em var(--gold),inset 0 0 1em rgba(244,197,66,.6);animation:ringspin 7s linear infinite}
+.gate i:nth-child(2){inset:.9em;border-color:#7dffb3;box-shadow:0 0 1em #27ae60,inset 0 0 .8em #27ae60;animation-duration:5s;animation-direction:reverse}
+.gate i:nth-child(3){inset:1.8em;border-color:#fff;opacity:.8;animation-duration:3.5s}
+.gate b{position:absolute;inset:2.4em;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(244,197,66,.5) 45%,transparent 70%);animation:pulse 2.4s ease-in-out infinite}
+.gate-label{position:absolute;left:50%;bottom:.1em;transform:translateX(-50%);font-size:.62em;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);white-space:nowrap;z-index:3}
+.person{position:absolute;bottom:1.7em;font-size:2.6em;line-height:1;z-index:3;animation:bob 3.4s ease-in-out infinite}
+.person.l,.cap.l{left:.6em}.person.r,.cap.r{right:.6em}.person.r{animation-delay:.8s}
+.cap{position:absolute;bottom:.2em;font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);z-index:3;white-space:nowrap}
+.stack{position:absolute;bottom:1.5em;width:4em;z-index:2}
+.stack.l{left:4.4em}.stack.r{right:4.4em}
+.sb{height:.85em;margin-top:.12em;border-radius:.12em .3em .3em .12em;background:linear-gradient(90deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 .2em .4em rgba(0,0,0,.35);position:relative}
+.sb::after{content:"";position:absolute;right:0;top:.12em;bottom:.12em;width:.5em;background:repeating-linear-gradient(0deg,#fff 0 1px,#e8dcc0 1px 2px)}
+.fly{position:absolute;bottom:3.65em;left:5.2em;perspective:30em;z-index:4;transform:scale(0);animation:flylr 8s ease-in-out infinite backwards;animation-delay:var(--dl,0s)}
+.fly .bk{--w:2.4em;--h:3.3em;--d:.8em;animation:tumble 3.2s linear infinite}
+.fly.rev{left:calc(100% - 7.4em);bottom:4.3em;animation-name:flyrl}
+.coin{width:2em;height:2em}
+.coin .ci{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:coinspin 1.6s linear infinite}
+.coin b,.coin u{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.05em;color:#7a5200;background:radial-gradient(circle at 30% 30%,#fffbe0,#f4c542 55%,#b8860b);box-shadow:0 0 .8em rgba(244,197,66,.9)}
+.coin u{transform:rotateY(180deg)}
+.hero-3d.compact{padding-top:1.1rem}
+.hero-3d.compact .hero-text{max-width:100%}
+.hero-3d.compact .hero-title{font-size:1.8rem}
+.hero-3d.compact .hero-college{font-size:1.2rem}
+.hero-3d.compact .hero-book-wrap{display:none}
+.hero-3d.compact .stage{font-size:11px}
+
+/* ---------- 3D carousel + cards ---------- */
+.show{position:relative;perspective:1200px;height:21rem;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:26px;margin-bottom:1.6rem;background:radial-gradient(520px 200px at 50% 100%,rgba(244,197,66,.38),transparent 70%),linear-gradient(160deg,#06281b,#0f5132);box-shadow:0 20px 50px rgba(6,40,27,.4),inset 0 0 0 1px rgba(249,231,159,.25)}
+.ring{position:relative;width:0;height:0;transform-style:preserve-3d;animation:ringturn 26s linear infinite}
+.show:hover .ring{animation-play-state:paused}
+.ring .bk{position:absolute;left:-55px;top:-75px;--w:110px;--h:150px;--d:30px;transform:rotateY(calc(var(--i)*45deg)) translateZ(230px)}
+.show-cap{position:absolute;bottom:.7rem;left:0;right:0;text-align:center;color:var(--gold2);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;z-index:3}
+.tilt{perspective:900px;margin-bottom:1rem}
+.tilt .face{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.tilt:hover .face{transform:rotateX(5deg) rotateY(-7deg) translateY(-6px);box-shadow:0 26px 46px rgba(11,61,42,.28)}
+.book-3d-card{text-align:center;padding:1.3rem 1.1rem;border-radius:6px 18px 18px 6px;border-left:10px solid var(--em7);background:linear-gradient(145deg,#fffdf7,#f6efdc);box-shadow:0 12px 28px rgba(11,61,42,.14),inset 0 1px 0 #fff}
+.book-3d-card .ico{font-size:2.6rem}
+.book-3d-card h3,.book-3d-card h4{color:var(--em7) !important;margin:.3rem 0}
+.book-3d-card p{color:#4a4a4a;font-size:.93rem;margin:0}
+.glass-card{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border-radius:18px;border:1px solid rgba(15,81,50,.15);box-shadow:0 8px 26px rgba(11,61,42,.1);padding:1.1rem 1.3rem;margin-bottom:1rem;transition:box-shadow .4s,border-color .4s}
+.glass-card:hover{box-shadow:0 16px 36px rgba(11,61,42,.2);border-color:rgba(244,197,66,.8)}
+.welcome{text-align:center;border-radius:16px;padding:1rem 1.5rem;margin-bottom:.8rem;color:var(--em8);font-weight:500;background:linear-gradient(135deg,rgba(15,81,50,.10),rgba(244,197,66,.18));border:1px solid rgba(15,81,50,.2);box-shadow:0 6px 20px rgba(15,81,50,.08)}
+.section-header{position:relative;overflow:hidden;background:linear-gradient(100deg,var(--em8),var(--em7) 60%,var(--em6));padding:.9rem 1.4rem;border-radius:16px;margin-bottom:1.3rem;border-left:8px solid var(--gold);box-shadow:0 10px 24px rgba(11,61,42,.28);animation:rise .6s both}
+.section-header::after{content:"📖";position:absolute;right:1.1rem;top:50%;transform:translateY(-50%);font-size:2rem;opacity:.25}
+.section-header h2,.section-header h3{color:#fff !important;margin:0 !important;font-size:1.5rem !important;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.section-header p{color:rgba(255,255,255,.9) !important;margin:.3rem 0 0}
+
+/* ---------- listing cards, badges, images ---------- */
+[class*="st-key-book_card_"]{background:linear-gradient(145deg,#fffdf7,#f7f0de);border:1px solid rgba(15,81,50,.15);border-left:8px solid var(--em7);border-radius:8px 18px 18px 8px;padding:1rem 1.2rem;margin-bottom:1rem;box-shadow:0 10px 26px rgba(11,61,42,.12),inset 0 1px 0 #fff;transition:box-shadow .4s,border-color .4s}
+[class*="st-key-book_card_"]:hover{box-shadow:0 18px 40px rgba(11,61,42,.22);border-left-color:var(--gold)}
+[data-testid="stImage"]{perspective:700px}
+[data-testid="stImage"] img{border-radius:12px;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.2);transition:transform .5s}
+[data-testid="stImage"]:hover img{transform:rotateY(-10deg) rotateX(3deg) scale(1.04)}
+.price-badge{display:inline-block;background:linear-gradient(135deg,var(--em7),var(--em6));color:#fff;padding:.35rem .9rem;border-radius:50px;font-weight:700;font-size:1.05rem;box-shadow:0 4px 12px rgba(15,81,50,.3),0 0 0 2px var(--gold)}
+.cond-chip{display:inline-block;padding:.2rem .7rem;border-radius:20px;font-size:.8rem;font-weight:600}
+.cond-new{background:#D5F5E3;color:#145A32}.cond-good{background:#FCF3CF;color:#7D6608}.cond-fair{background:#FADBD8;color:#922B21}
+
+/* ---------- buttons, forms, inputs, chat ---------- */
+.stButton>button,[data-testid="stFormSubmitButton"]>button{border-radius:12px !important;font-weight:600 !important;border:1px solid rgba(15,81,50,.25) !important;background:linear-gradient(180deg,#fff,#eef6ef) !important;color:var(--em7) !important;box-shadow:0 4px 0 rgba(15,81,50,.25),0 8px 16px rgba(15,81,50,.12) !important;transition:transform .15s,box-shadow .15s !important}
+.stButton>button p,[data-testid="stFormSubmitButton"]>button p{color:inherit !important}
+.stButton>button:hover,[data-testid="stFormSubmitButton"]>button:hover{transform:translateY(-2px);border-color:var(--gold) !important;box-shadow:0 6px 0 rgba(15,81,50,.28),0 14px 22px rgba(15,81,50,.18) !important}
+.stButton>button:active,[data-testid="stFormSubmitButton"]>button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(15,81,50,.3) !important}
+[data-testid="stFormSubmitButton"]>button{background:linear-gradient(135deg,var(--em7),var(--em5)) !important;color:#fff !important;box-shadow:0 4px 0 #083622,0 10px 20px rgba(15,81,50,.3) !important}
+[data-testid="stForm"]{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(244,250,244,.8));backdrop-filter:blur(14px);border-radius:20px;padding:1.6rem;border:1px solid rgba(15,81,50,.18);box-shadow:0 10px 32px rgba(15,81,50,.1),inset 0 1px 0 rgba(255,255,255,.7)}
+.stApp input,.stApp textarea,.stApp [data-baseweb="select"]>div{background-color:#fff !important;color:var(--ink) !important;border-radius:10px !important}
+.stApp input:focus,.stApp textarea:focus{box-shadow:0 0 0 3px rgba(244,197,66,.55) !important}
+[data-testid="stAlert"]{border-radius:14px !important;border-left-width:5px !important}
+[data-testid="stChatMessage"]{border-radius:16px !important;background:rgba(255,255,255,.8) !important;border:1px solid rgba(15,81,50,.12);box-shadow:0 6px 18px rgba(11,61,42,.08);margin-bottom:.6rem;color:var(--ink)}
+
+/* ---------- sidebar ---------- */
+[data-testid="stSidebar"]{background:linear-gradient(175deg,#06281b 0%,#0b3d2a 30%,#0f5132 65%,#1e8449 100%) !important;border-right:none !important;box-shadow:4px 0 24px rgba(6,40,27,.35)}
+[data-testid="stSidebar"]>div:first-child{background:transparent !important;padding-top:1rem}
+[data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3,[data-testid="stSidebar"] .stMarkdown p,[data-testid="stSidebar"] label,[data-testid="stSidebar"] span,[data-testid="stSidebar"] label p{color:#fff !important}
+[data-testid="stSidebar"] h2{font-size:1.3rem !important;margin-bottom:.6rem !important}
+[data-testid="stSidebar"] h3{font-size:1.05rem !important;color:var(--gold2) !important}
+[data-testid="stSidebar"] [role="radiogroup"] label{background:rgba(255,255,255,.08) !important;border-radius:12px !important;padding:.55rem .9rem !important;margin-bottom:.35rem !important;border:1px solid rgba(255,255,255,.12) !important;transition:all .25s ease !important}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover{background:rgba(255,255,255,.18) !important;border-color:rgba(249,231,159,.5) !important;transform:translateX(4px)}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked){background:linear-gradient(135deg,rgba(249,231,159,.3),rgba(255,255,255,.15)) !important;border-color:var(--gold2) !important;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+[data-testid="stSidebar"] [data-testid="stExpander"]{background:rgba(255,255,255,.1) !important;border-radius:14px !important;border:1px solid rgba(255,255,255,.18) !important}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary,[data-testid="stSidebar"] [data-testid="stExpander"] p,[data-testid="stSidebar"] [data-testid="stExpander"] li,[data-testid="stSidebar"] [data-testid="stExpander"] strong{color:#fff !important}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary{font-weight:600 !important;color:var(--gold2) !important}
+[data-testid="stSidebar"] hr{border-color:rgba(255,255,255,.22) !important}
+.side-brand{display:flex;align-items:center;gap:.9rem;padding:.4rem .2rem 1rem;border-bottom:1px solid rgba(255,255,255,.2);margin-bottom:1rem}
+.side-brand .mw{perspective:300px;width:46px;flex:none}
+.side-brand .bk{--w:34px;--h:46px;--d:12px;animation:heroSpin 9s linear infinite}
+.side-brand b{display:block;color:#fff;font-size:.95rem;line-height:1.2}
+.side-brand small{color:var(--gold2);font-size:.72rem;letter-spacing:.08em}
+
+/* ---------- footer shelf ---------- */
+.custom-footer{text-align:center;color:var(--em7);font-size:.9rem;font-weight:500;padding:1rem 0 .5rem;margin-top:2.2rem}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:74px;border-bottom:9px solid #7a4e1d;border-radius:0 0 6px 6px;box-shadow:0 8px 14px rgba(0,0,0,.15)}
+.shelf i{width:17px;border-radius:2px 2px 0 0;transform-origin:bottom;box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.25);animation:lean 6s ease-in-out infinite;animation-delay:var(--d)}
+.custom-footer p{margin:.9rem 0 0}
+
+/* ---------- responsive + accessibility ---------- */
+@media (max-width:760px){
+.hero-text{max-width:100%}.hero-book-wrap{display:none}.hero-title{font-size:1.7rem}.hero-college{font-size:1.2rem}.stage{font-size:11px}
+.show{height:15rem}.ring .bk{left:-40px;top:-55px;--w:80px;--h:110px;--d:22px;transform:rotateY(calc(var(--i)*45deg)) translateZ(165px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+"""
+
+def _h(s):
+  """Collapse HTML to one line so Markdown never mistakes it for a code block."""
+  return " ".join(line.strip() for line in s.strip().splitlines())
+
+
+def book3d(icon, title, c1, c2, cls="", extra=""):
+  """A real CSS-3D book (cover, spine, pages) used by the hero, carousel and sidebar."""
+  return (
+      f'<div class="bk {cls}" style="--c1:{c1};--c2:{c2};{extra}">'
+      f'<div class="f"><span>{icon}</span><em>{title}</em></div><div class="k"></div>'
+      f'<div class="s"><em>{title}</em></div><div class="p"></div><div class="t"></div><div class="u"></div></div>'
+  )
+
+
+def hero_html(compact=False):
+  """Book-exchange stage: books fly through an exchange gate to juniors, rupee coins fly back."""
+  palette = [("📕", "#7b1d1d", "#d35400"), ("📗", "#0b3d2a", "#27ae60"), ("📘", "#1a3a6b", "#3498db"),
+             ("📙", "#7d4a0a", "#f39c12"), ("📓", "#3b2a6b", "#8e44ad")]
+  books = "".join(
+      f'<div class="fly" style="--dl:{i * 1.6}s">{book3d(ic, "", c1, c2)}</div>'
+      for i, (ic, c1, c2) in enumerate(palette)
+  )
+  coins = "".join(
+      f'<div class="fly rev" style="--dl:{d}s"><div class="coin"><div class="ci"><b>₹</b><u>₹</u></div></div></div>'
+      for d in (0.8, 3.5, 6.2)
+  )
+
+  def stack(side, items):
+    bars = "".join(
+        f'<div class="sb" style="--c1:{c1};--c2:{c2};width:{w}%;margin-left:{(100 - w) // 2}%"></div>'
+        for c1, c2, w in items
+    )
+    return f'<div class="stack {side}">{bars}</div>'
+
+  left = stack("l", [("#3b2a6b", "#8e44ad", 88), ("#1a3a6b", "#3498db", 100), ("#7d4a0a", "#f39c12", 92), ("#0b3d2a", "#27ae60", 100)])
+  right = stack("r", [("#7b1d1d", "#d35400", 96), ("#0b3d2a", "#27ae60", 100)])
+  big = "" if compact else (
+      '<div class="hero-book-wrap">'
+      + book3d("📚", "PJC Textbook Exchange", "#0b3d2a", "#1e8449", "hero-book")
+      + "</div>"
+  )
+  kicker = "" if compact else '<div class="hero-kicker">Pass it on • Save more • Read together</div>'
+  return _h(f"""
+    <div class="hero-3d {'compact' if compact else ''}">
+      <div class="sky"></div>
+      <div class="hero-text">
+        {kicker}
+        <div class="hero-title">Textbook Exchange Platform</div>
+        <div class="hero-subtitle">Maintained by</div>
+        <div class="hero-college">Prabhu Jagatbandhu College</div>
+        <div class="hero-location">Andul-Mouri, Howrah • Pin-711302 &nbsp;|&nbsp; Campus Textbook Exchange Programme</div>
+      </div>
+      {big}
+      <div class="stage" aria-hidden="true">
+        <div class="floor"></div>
+        <div class="gate"><i></i><i></i><i></i><b></b></div>
+        <div class="gate-label">PJC Exchange Hub</div>
+        <div class="person l">👩‍🎓</div><div class="cap l">Seniors pass on</div>
+        <div class="person r">👨‍🎓</div><div class="cap r">Juniors save</div>
+        {left}{right}{books}{coins}
+      </div>
+    </div>
+  """)
+
+
+def carousel_html():
+  subjects = [("⚛️", "Physics", "#0b3d2a", "#27ae60"), ("🧪", "Chemistry", "#1a3a6b", "#3498db"),
+              ("➗", "Mathematics", "#7b1d1d", "#d35400"), ("💻", "Computer Sc.", "#3b2a6b", "#8e44ad"),
+              ("🌿", "Botany", "#145a32", "#58d68d"), ("🦋", "Zoology", "#7d4a0a", "#f39c12"),
+              ("📜", "History", "#5b2c0a", "#b9770e"), ("📊", "Commerce", "#0e4d5c", "#17a2b8")]
+  items = "".join(book3d(i, t, c1, c2, extra=f"--i:{n}") for n, (i, t, c1, c2) in enumerate(subjects))
+  return _h(f'<div class="show"><div class="ring">{items}</div>'
+            '<div class="show-cap">Books of every department • hover to pause</div></div>')
+
+
+def tilt_card(icon, title, desc, anim="float-anim", minh=200, tag="h3"):
+  return _h(f'<div class="tilt"><div class="face book-3d-card" style="min-height:{minh}px">'
+            f'<div class="ico {anim}">{icon}</div><{tag}>{title}</{tag}><p>{desc}</p></div></div>')
+
+
 def set_background(image_file):
+  """Optional campus photo; a parchment overlay keeps all text readable on top of it."""
   try:
     with open(image_file, "rb") as f:
       encoded_string = base64.b64encode(f.read()).decode()
     st.markdown(
-        f"""
-        <style>
-        .stApp {{
-            background-image: url("data:image/jpeg;base64,{encoded_string}");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-        }}
-        [data-testid="stHeader"] {{
-            background-color: rgba(0,0,0,0) !important;
-        }}
-        .main {{
-            background-color: transparent !important;
-        }}
-        </style>
-        """,
+        "<style>.stApp{background-image:linear-gradient(rgba(251,247,236,.90),rgba(251,247,236,.90)),"
+        f'url("data:image/jpeg;base64,{encoded_string}") !important;background-size:cover !important;'
+        "background-position:center !important;background-attachment:fixed !important}</style>",
         unsafe_allow_html=True,
     )
   except Exception:
     pass
 
 
+st.markdown("<style>" + _h(THEME_CSS) + "</style>", unsafe_allow_html=True)
 set_background("background.png")
 
-# --- Global Custom CSS for Attractive 3D Animated UI ---
-st.markdown(
-    """
-    <style>
-    /* ========== Modern Typography & Base ========== */
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
-    
-    html, body, [class*="css"] {
-        font-family: 'Poppins', sans-serif;
-    }
-    
-    h1, h2, h3 {
-        font-family: 'Playfair Display', serif !important;
-    }
-
-    /* ========== Glassmorphism Cards ========== */
-    .glass-card {
-        background: rgba(255, 255, 255, 0.18);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-radius: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        box-shadow: 0 8px 32px rgba(20, 90, 50, 0.15);
-        padding: 1.5rem;
-        margin-bottom: 1.2rem;
-        transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        transform-style: preserve-3d;
-        perspective: 1000px;
-    }
-    
-    .glass-card:hover {
-        transform: translateY(-8px) rotateX(2deg) scale(1.01);
-        box-shadow: 0 20px 40px rgba(20, 90, 50, 0.25);
-        border-color: rgba(20, 90, 50, 0.4);
-    }
-
-    /* ========== 3D Book Card ========== */
-    .book-3d-card {
-        background: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(245,250,245,0.85));
-        border-radius: 18px;
-        padding: 1.4rem;
-        margin-bottom: 1.5rem;
-        box-shadow: 
-            0 10px 30px rgba(0,0,0,0.08),
-            0 1px 3px rgba(0,0,0,0.05),
-            inset 0 1px 0 rgba(255,255,255,0.8);
-        border: 1px solid rgba(20, 90, 50, 0.12);
-        transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-        transform-style: preserve-3d;
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .book-3d-card::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 4px;
-        background: linear-gradient(90deg, #145A32, #27AE60, #145A32);
-        background-size: 200% 100%;
-        animation: shimmer 3s ease-in-out infinite;
-    }
-    
-    .book-3d-card:hover {
-        transform: translateY(-12px) rotateY(-3deg) scale(1.015);
-        box-shadow: 
-            0 25px 50px rgba(20, 90, 50, 0.2),
-            0 10px 20px rgba(0,0,0,0.08);
-    }
-
-    @keyframes shimmer {
-        0% { background-position: 200% 0; }
-        100% { background-position: -200% 0; }
-    }
-
-    /* ========== Floating & Exchange Animations ========== */
-    @keyframes float {
-        0%, 100% { transform: translateY(0px) rotate(0deg); }
-        50% { transform: translateY(-14px) rotate(2deg); }
-    }
-    
-    @keyframes float-slow {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-10px); }
-    }
-    
-    @keyframes float-left {
-        0%, 100% { transform: translate(0, 0) rotate(-5deg); }
-        50% { transform: translate(-12px, -18px) rotate(5deg); }
-    }
-    
-    @keyframes float-right {
-        0%, 100% { transform: translate(0, 0) rotate(5deg); }
-        50% { transform: translate(12px, -16px) rotate(-5deg); }
-    }
-    
-    @keyframes bounce-book {
-        0%, 100% { transform: translateY(0) scale(1); }
-        30% { transform: translateY(-18px) scale(1.08); }
-        50% { transform: translateY(-8px) scale(1.03); }
-        70% { transform: translateY(-14px) scale(1.06); }
-    }
-    
-    @keyframes exchange-arrow {
-        0% { transform: translateX(-8px); opacity: 0.5; }
-        50% { transform: translateX(8px); opacity: 1; }
-        100% { transform: translateX(-8px); opacity: 0.5; }
-    }
-    
-    @keyframes gradient-shift {
-        0% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-    
-    @keyframes pulse-glow {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.4); }
-        50% { box-shadow: 0 0 20px 8px rgba(39, 174, 96, 0.15); }
-    }
-    
-    @keyframes sparkle {
-        0%, 100% { opacity: 0.3; transform: scale(0.8); }
-        50% { opacity: 1; transform: scale(1.2); }
-    }
-    
-    .float-anim {
-        animation: float 5s ease-in-out infinite;
-    }
-    
-    .float-slow {
-        animation: float-slow 6s ease-in-out infinite;
-    }
-
-    /* ========== Colourful Animated Hero Header ========== */
-    .hero-3d {
-        background: linear-gradient(125deg, 
-            #0d4a2a 0%, 
-            #1a7a45 20%, 
-            #27ae60 40%, 
-            #2ecc71 55%, 
-            #f39c12 75%, 
-            #e67e22 90%, 
-            #8B6914 100%);
-        background-size: 300% 300%;
-        animation: gradient-shift 12s ease infinite;
-        border-radius: 24px;
-        padding: 1.8rem 1.8rem 1.6rem;
-        margin-bottom: 1.5rem;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 
-            0 20px 50px rgba(20, 90, 50, 0.4),
-            0 0 0 1px rgba(255,255,255,0.15) inset;
-        transform-style: preserve-3d;
-        min-height: 160px;
-    }
-    
-    /* Floating book particles */
-    .hero-3d .book-particle {
-        position: absolute;
-        font-size: 1.6rem;
-        opacity: 0.55;
-        pointer-events: none;
-        z-index: 1;
-    }
-    
-    .hero-3d .bp1 { top: 12%; left: 4%;  animation: float-left 4.5s ease-in-out infinite; }
-    .hero-3d .bp2 { top: 55%; left: 8%;  animation: bounce-book 3.8s ease-in-out infinite 0.3s; font-size: 1.3rem; }
-    .hero-3d .bp3 { top: 18%; right: 6%; animation: float-right 5.2s ease-in-out infinite; }
-    .hero-3d .bp4 { top: 60%; right: 10%; animation: float 4.2s ease-in-out infinite 0.6s; font-size: 1.4rem; }
-    .hero-3d .bp5 { top: 8%; left: 22%;  animation: sparkle 3s ease-in-out infinite; font-size: 1.1rem; }
-    .hero-3d .bp6 { bottom: 10%; left: 18%; animation: float-slow 5.5s ease-in-out infinite 0.4s; font-size: 1.2rem; }
-    .hero-3d .bp7 { top: 35%; right: 18%; animation: bounce-book 4.5s ease-in-out infinite 0.8s; font-size: 1.25rem; }
-    .hero-3d .bp8 { bottom: 15%; right: 22%; animation: float-left 6s ease-in-out infinite 0.2s; font-size: 1.15rem; }
-    
-    /* Exchange scene in the middle-right */
-    .exchange-scene {
-        position: absolute;
-        right: 28px;
-        top: 50%;
-        transform: translateY(-50%);
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        z-index: 2;
-        background: rgba(255,255,255,0.12);
-        backdrop-filter: blur(6px);
-        padding: 10px 16px;
-        border-radius: 50px;
-        border: 1px solid rgba(255,255,255,0.25);
-    }
-    
-    .exchange-scene .student {
-        font-size: 1.8rem;
-        animation: float 3.5s ease-in-out infinite;
-    }
-    
-    .exchange-scene .book-icon {
-        font-size: 1.5rem;
-        animation: bounce-book 2.8s ease-in-out infinite;
-    }
-    
-    .exchange-scene .arrow {
-        font-size: 1.3rem;
-        color: #F9E79F;
-        animation: exchange-arrow 1.8s ease-in-out infinite;
-        font-weight: bold;
-    }
-    
-    .hero-title {
-        color: white !important;
-        font-size: 2.45rem !important;
-        font-weight: 700 !important;
-        margin-bottom: 0.25rem !important;
-        text-shadow: 0 4px 18px rgba(0,0,0,0.35);
-        letter-spacing: -0.5px;
-        position: relative;
-        z-index: 3;
-    }
-    
-    .hero-subtitle {
-        color: rgba(255,255,255,0.95);
-        font-size: 1.1rem;
-        font-weight: 400;
-        margin-bottom: 0.15rem;
-        position: relative;
-        z-index: 3;
-    }
-    
-    .hero-college {
-        color: #F9E79F;
-        font-size: 1.65rem;
-        font-weight: 700;
-        margin-top: 0.3rem;
-        text-shadow: 0 2px 10px rgba(0,0,0,0.25);
-        position: relative;
-        z-index: 3;
-    }
-    
-    .hero-location {
-        color: rgba(255,255,255,0.88);
-        font-size: 0.92rem;
-        margin-top: 4px;
-        position: relative;
-        z-index: 3;
-    }
-
-    /* ========== Sidebar – matching colourful front-end ========== */
-    [data-testid="stSidebar"] {
-        background: linear-gradient(175deg, 
-            #0d4a2a 0%, 
-            #145A32 25%, 
-            #1a7a45 55%, 
-            #27ae60 85%, 
-            #2d8f4e 100%) !important;
-        border-right: none !important;
-        box-shadow: 4px 0 24px rgba(13, 74, 42, 0.35);
-    }
-    
-    [data-testid="stSidebar"] > div:first-child {
-        background: transparent !important;
-        padding-top: 1.2rem;
-    }
-    
-    /* Sidebar headers & text */
-    [data-testid="stSidebar"] h1,
-    [data-testid="stSidebar"] h2,
-    [data-testid="stSidebar"] h3,
-    [data-testid="stSidebar"] .stMarkdown p,
-    [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] span {
-        color: #ffffff !important;
-    }
-    
-    [data-testid="stSidebar"] h2 {
-        font-size: 1.35rem !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.3px;
-        text-shadow: 0 2px 8px rgba(0,0,0,0.25);
-        margin-bottom: 0.6rem !important;
-    }
-    
-    [data-testid="stSidebar"] h3 {
-        font-size: 1.1rem !important;
-        color: #F9E79F !important;
-        text-shadow: 0 1px 4px rgba(0,0,0,0.2);
-    }
-    
-    /* Radio / navigation items */
-    [data-testid="stSidebar"] .stRadio > label {
-        font-weight: 500;
-        color: rgba(255,255,255,0.92) !important;
-    }
-    
-    [data-testid="stSidebar"] [role="radiogroup"] label {
-        background: rgba(255,255,255,0.08) !important;
-        border-radius: 12px !important;
-        padding: 0.55rem 0.9rem !important;
-        margin-bottom: 0.35rem !important;
-        border: 1px solid rgba(255,255,255,0.12) !important;
-        transition: all 0.25s ease !important;
-    }
-    
-    [data-testid="stSidebar"] [role="radiogroup"] label:hover {
-        background: rgba(255,255,255,0.18) !important;
-        border-color: rgba(249, 231, 159, 0.45) !important;
-        transform: translateX(4px);
-    }
-    
-    /* Selected radio */
-    [data-testid="stSidebar"] [role="radiogroup"] label[data-checked="true"],
-    [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-        background: linear-gradient(135deg, rgba(249,231,159,0.25), rgba(255,255,255,0.15)) !important;
-        border-color: #F9E79F !important;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.2);
-    }
-    
-    /* Expander in sidebar */
-    [data-testid="stSidebar"] [data-testid="stExpander"] {
-        background: rgba(255,255,255,0.1) !important;
-        border-radius: 14px !important;
-        border: 1px solid rgba(255,255,255,0.18) !important;
-        overflow: hidden;
-    }
-    
-    [data-testid="stSidebar"] [data-testid="stExpander"] summary,
-    [data-testid="stSidebar"] [data-testid="stExpander"] p,
-    [data-testid="stSidebar"] [data-testid="stExpander"] li,
-    [data-testid="stSidebar"] [data-testid="stExpander"] strong {
-        color: #ffffff !important;
-    }
-    
-    [data-testid="stSidebar"] [data-testid="stExpander"] summary {
-        font-weight: 600 !important;
-        color: #F9E79F !important;
-    }
-    
-    [data-testid="stSidebar"] hr {
-        border-color: rgba(255,255,255,0.22) !important;
-        margin: 1rem 0 !important;
-    }
-    
-    /* Sidebar scrollbar */
-    [data-testid="stSidebar"] ::-webkit-scrollbar {
-        width: 6px;
-    }
-    [data-testid="stSidebar"] ::-webkit-scrollbar-track {
-        background: rgba(0,0,0,0.15);
-    }
-    [data-testid="stSidebar"] ::-webkit-scrollbar-thumb {
-        background: rgba(249,231,159,0.45);
-        border-radius: 10px;
-    }
-
-    /* ========== Buttons ========== */
-    .stButton > button {
-        border-radius: 12px !important;
-        font-weight: 600 !important;
-        transition: all 0.3s ease !important;
-        border: none !important;
-    }
-    
-    .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(20, 90, 50, 0.25);
-    }
-    
-    /* Primary action buttons */
-    div[data-testid="stForm"] button[kind="primary"],
-    .stButton > button[kind="primary"] {
-        background: linear-gradient(135deg, #145A32, #27AE60) !important;
-        color: white !important;
-    }
-
-    /* ========== Price badge ========== */
-    .price-badge {
-        display: inline-block;
-        background: linear-gradient(135deg, #145A32, #1E8449);
-        color: white;
-        padding: 0.35rem 0.9rem;
-        border-radius: 50px;
-        font-weight: 700;
-        font-size: 1.05rem;
-        box-shadow: 0 4px 12px rgba(20, 90, 50, 0.3);
-        animation: pulse-glow 3s infinite;
-    }
-
-    /* ========== Condition chips ========== */
-    .cond-chip {
-        display: inline-block;
-        padding: 0.2rem 0.7rem;
-        border-radius: 20px;
-        font-size: 0.8rem;
-        font-weight: 600;
-    }
-    .cond-new { background: #D5F5E3; color: #145A32; }
-    .cond-good { background: #FCF3CF; color: #7D6608; }
-    .cond-fair { background: #FADBD8; color: #922B21; }
-
-    /* ========== Image preview frame ========== */
-    .book-img-frame {
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
-        border: 3px solid rgba(255,255,255,0.8);
-        transition: transform 0.4s ease;
-    }
-    .book-img-frame:hover {
-        transform: scale(1.04) rotate(1deg);
-    }
-
-    /* ========== Section headers – matching front-end ========== */
-    .section-header {
-        background: linear-gradient(90deg, 
-            rgba(20,90,50,0.18) 0%, 
-            rgba(39,174,96,0.08) 60%, 
-            transparent 100%);
-        padding: 0.75rem 1.2rem;
-        border-left: 6px solid #145A32;
-        border-radius: 0 16px 16px 0;
-        margin-bottom: 1.3rem;
-        box-shadow: 0 4px 14px rgba(20,90,50,0.08);
-    }
-    
-    .section-header h2, .section-header h3 {
-        color: #0d4a2a !important;
-        text-shadow: 0 1px 2px rgba(255,255,255,0.6);
-    }
-
-    /* ========== Footer ========== */
-    .custom-footer {
-        text-align: center;
-        color: #145A32;
-        font-size: 0.9rem;
-        font-weight: 500;
-        padding: 1.5rem 0 0.5rem;
-        margin-top: 2rem;
-        border-top: 2px solid rgba(20,90,50,0.18);
-        background: linear-gradient(90deg, transparent, rgba(20,90,50,0.06), transparent);
-    }
-
-    /* Hide Streamlit branding slightly */
-    #MainMenu {visibility: hidden;}
-    footer {visibility: hidden;}
-    
-    /* Form containers – richer glass style */
-    [data-testid="stForm"] {
-        background: linear-gradient(145deg, 
-            rgba(255,255,255,0.78) 0%, 
-            rgba(240,250,240,0.72) 100%);
-        backdrop-filter: blur(14px);
-        border-radius: 20px;
-        padding: 1.6rem;
-        border: 1px solid rgba(20,90,50,0.18);
-        box-shadow: 
-            0 10px 32px rgba(20,90,50,0.1),
-            inset 0 1px 0 rgba(255,255,255,0.7);
-    }
-    
-    /* Input fields polish */
-    [data-testid="stForm"] input,
-    [data-testid="stForm"] textarea,
-    [data-testid="stForm"] [data-baseweb="select"] {
-        border-radius: 10px !important;
-    }
-    
-    /* Info / success / warning boxes */
-    [data-testid="stAlert"] {
-        border-radius: 14px !important;
-        border-left-width: 5px !important;
-    }
-    
-    /* Chat messages */
-    [data-testid="stChatMessage"] {
-        border-radius: 16px !important;
-        background: rgba(255,255,255,0.7) !important;
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(20,90,50,0.1);
-        margin-bottom: 0.6rem;
-    }
-    
-    /* Metric / caption polish */
-    .stCaption, [data-testid="stCaption"] {
-        color: #1a5c35 !important;
-    }
-    
-    /* Divider */
-    hr {
-        border-color: rgba(20,90,50,0.18) !important;
-    }
-    
-    /* Selectbox / text input in main area */
-    .stSelectbox > div > div,
-    .stTextInput > div > div > input {
-        border-radius: 10px !important;
-        border-color: rgba(20,90,50,0.25) !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 
 # --- Direct Google Sheets Connection Setup ---
 SCOPES = [
@@ -758,80 +491,22 @@ if "books_db" not in st.session_state:
     st.session_state.books_db = pd.DataFrame()
     st.error(f"Error loading initial data: {e}")
 
-# --- Header Section with Logo + 3D Hero ---
-col_logo, col_title = st.columns([1, 5])
-
-with col_logo:
-  try:
-    st.image("logo_pjc.png", width=110)
-  except Exception:
-    st.markdown(
-        """
-        <div class="float-anim" style="font-size: 70px; text-align: center;">
-          📚
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-with col_title:
-  st.markdown(
-      """
-      <div class="hero-3d">
-        <!-- Floating colourful book particles -->
-        <span class="book-particle bp1">📚</span>
-        <span class="book-particle bp2">📖</span>
-        <span class="book-particle bp3">📗</span>
-        <span class="book-particle bp4">📘</span>
-        <span class="book-particle bp5">✨</span>
-        <span class="book-particle bp6">📙</span>
-        <span class="book-particle bp7">📕</span>
-        <span class="book-particle bp8">📓</span>
-        
-        <!-- Animated exchange scene (students passing books) -->
-        <div class="exchange-scene">
-          <span class="student">👩‍🎓</span>
-          <span class="book-icon">📕</span>
-          <span class="arrow">⇄</span>
-          <span class="book-icon">📗</span>
-          <span class="student">👨‍🎓</span>
-        </div>
-        
-        <div class="hero-title">Textbook Exchange Platform</div>
-        <div class="hero-subtitle">Maintained by</div>
-        <div class="hero-college">Prabhu Jagatbandhu College</div>
-        <div class="hero-location">
-          Andul-Mouri, Howrah • Pin-711302 &nbsp;|&nbsp; Campus Textbook Exchange Programme
-        </div>
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
-
-st.markdown(
-    """
-    <div style="background: linear-gradient(135deg, rgba(20,90,50,0.12), rgba(39,174,96,0.08)); 
-                backdrop-filter: blur(10px); 
-                border-radius: 16px; padding: 1.1rem 1.5rem; margin-bottom: 1rem;
-                border: 1px solid rgba(20,90,50,0.2); text-align: center;
-                box-shadow: 0 6px 20px rgba(20,90,50,0.08);">
-      <span style="font-size: 1.05rem; color: #0d4a2a; font-weight: 500;">
-        Welcome to the official peer-to-peer textbook & reference book marketplace for students.
-        Pass down your old books to juniors at affordable prices and buy what you need directly from your seniors!
-      </span>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-st.markdown(
-    """<p style="color: #145A32; font-size: 13px; text-align: center; margin-top: 8px; font-weight: 500;">© Dr. Kisor Mukhopadhyay, Prabhu Jagatbandhu College. All rights reserved.</p>""",
-    unsafe_allow_html=True,
-)
-st.divider()
 
 # --- Sidebar Sequential Radio Navigation & User Guide ---
+st.sidebar.markdown(
+    _h('<div class="side-brand"><div class="mw">'
+       + book3d("📚", "", "#f4c542", "#e8a317")
+       + '</div><div><b>PJC Textbook Exchange</b><small>Pass it on • Save more</small></div></div>'),
+    unsafe_allow_html=True,
+)
 st.sidebar.header("Navigation")
+NAV_ICONS = {
+    "About the Programme": "🏛️ ",
+    "Browse available books": "📖 ",
+    "List a book for sale": "📝 ",
+    "App reviews and suggestions": "💬 ",
+    "FAQ Chatbot": "🤖 ",
+}
 menu = st.sidebar.radio(
     "Go to",
     [
@@ -841,6 +516,7 @@ menu = st.sidebar.radio(
         "App reviews and suggestions",
         "FAQ Chatbot",
     ],
+    format_func=lambda x: NAV_ICONS.get(x, "") + x,
 )
 
 st.sidebar.markdown("---")
@@ -868,6 +544,40 @@ with st.sidebar.expander("How to Use This App", expanded=False):
     **4. Ask the Assistant**
     * Head over to the **FAQ Chatbot** tab if you have questions about available stock or app features!
     """)
+
+# --- Header Section with Logo + 3D Book-Exchange Hero ---
+# (Shown full-size on the About page, compact on working pages so content stays up front.)
+col_logo, col_title = st.columns([1, 5])
+
+with col_logo:
+  try:
+    st.image("logo_pjc.png", width=110)
+  except Exception:
+    st.markdown(
+        """
+        <div class="float-anim" style="font-size: 70px; text-align: center;">
+          📚
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+with col_title:
+  st.markdown(hero_html(compact=(menu != "About the Programme")), unsafe_allow_html=True)
+
+st.markdown(
+    _h("""<div class="welcome">
+      Welcome to the official peer-to-peer textbook & reference book marketplace for students.
+      Pass down your old books to juniors at affordable prices and buy what you need directly from your seniors!
+    </div>"""),
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """<p style="color: #145A32; font-size: 13px; text-align: center; margin-top: 8px; font-weight: 500;">© Dr. Kisor Mukhopadhyay, Prabhu Jagatbandhu College. All rights reserved.</p>""",
+    unsafe_allow_html=True,
+)
+st.divider()
 
 # ==========================================
 # 1. BROWSE, EDIT & MARK AS SOLD SECTION
@@ -946,7 +656,7 @@ if menu == "Browse available books":
       )
 
       for index, row in filtered_df.iterrows():
-        with st.container():
+        with st.container(key=f"book_card_{index}"):
           # Use columns: image | details | actions
           has_image = (
               "Book Image" in row
@@ -1818,82 +1528,23 @@ elif menu == "FAQ Chatbot":
 # 5. ABOUT SECTION (Attractive Front-end Landing)
 # ==========================================
 else:
-  # Attractive 3D-style About / Landing
   st.markdown(
-      """
-      <div class="hero-3d" style="margin-bottom: 2rem;">
-        <span class="book-particle bp1">📚</span>
-        <span class="book-particle bp3">📗</span>
-        <span class="book-particle bp4">📘</span>
-        <span class="book-particle bp7">📕</span>
-        <div class="exchange-scene" style="right: 20px;">
-          <span class="student">👩‍🎓</span>
-          <span class="arrow">⇄</span>
-          <span class="student">👨‍🎓</span>
-        </div>
-        <div class="hero-title" style="font-size: 2.2rem;">ℹ️ About PJC Textbook Exchange</div>
-        <div class="hero-subtitle" style="font-size: 1.1rem; max-width: 620px;">
-          A student welfare initiative that helps students of West Bengal save money by reusing textbooks & reference books sustainably.
-        </div>
-      </div>
-      """,
+      _h("""<div class="section-header"><h2>ℹ️ About PJC Textbook Exchange</h2>
+      <p>A student welfare initiative that helps students of West Bengal save money by reusing textbooks & reference books sustainably.</p></div>"""),
       unsafe_allow_html=True,
   )
+  st.markdown(carousel_html(), unsafe_allow_html=True)
 
-  # Feature cards in 3D style
   f1, f2, f3 = st.columns(3)
-
   with f1:
-    st.markdown(
-        """
-        <div class="book-3d-card" style="text-align:center; min-height: 220px;">
-          <div style="font-size: 3rem; margin-bottom: 0.5rem;" class="float-anim">📚</div>
-          <h3 style="color:#145A32; margin: 0.3rem 0;">Pass It On</h3>
-          <p style="color:#444; font-size: 0.95rem;">
-            Sell your old semester books to juniors at fair prices and free up your shelf space.
-          </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
+    st.markdown(tilt_card("📚", "Pass It On", "Sell your old semester books to juniors at fair prices and free up your shelf space.", minh=220), unsafe_allow_html=True)
   with f2:
-    st.markdown(
-        """
-        <div class="book-3d-card" style="text-align:center; min-height: 220px;">
-          <div style="font-size: 3rem; margin-bottom: 0.5rem;" class="float-slow">💰</div>
-          <h3 style="color:#145A32; margin: 0.3rem 0;">Save Money</h3>
-          <p style="color:#444; font-size: 0.95rem;">
-            Buy quality used textbooks directly from seniors — far cheaper than new copies.
-          </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
+    st.markdown(tilt_card("💰", "Save Money", "Buy quality used textbooks directly from seniors — far cheaper than new copies.", "float-slow", 220), unsafe_allow_html=True)
   with f3:
-    st.markdown(
-        """
-        <div class="book-3d-card" style="text-align:center; min-height: 220px;">
-          <div style="font-size: 3rem; margin-bottom: 0.5rem;" class="float-anim">📱</div>
-          <h3 style="color:#145A32; margin: 0.3rem 0;">Instant Contact</h3>
-          <p style="color:#444; font-size: 0.95rem;">
-            Scan the WhatsApp QR on any listing and chat with the seller in seconds.
-          </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+    st.markdown(tilt_card("📱", "Instant Contact", "Scan the WhatsApp QR on any listing and chat with the seller in seconds.", minh=220), unsafe_allow_html=True)
 
   st.markdown("<br>", unsafe_allow_html=True)
-
-  # How it works
-  st.markdown(
-      """
-      <div class="section-header"><h3 style="margin:0; color:#145A32;">How It Works</h3></div>
-      """,
-      unsafe_allow_html=True,
-  )
+  st.markdown('<div class="section-header"><h3>How It Works</h3></div>', unsafe_allow_html=True)
 
   h1, h2, h3, h4 = st.columns(4)
   steps = [
@@ -1904,39 +1555,25 @@ else:
   ]
   for col, (emoji, title, desc) in zip([h1, h2, h3, h4], steps):
     with col:
-      st.markdown(
-          f"""
-          <div class="glass-card" style="text-align:center; min-height: 180px;">
-            <div style="font-size: 2rem;">{emoji}</div>
-            <h4 style="color:#145A32; margin: 0.4rem 0;">{title}</h4>
-            <p style="font-size: 0.88rem; color:#555;">{desc}</p>
-          </div>
-          """,
-          unsafe_allow_html=True,
-      )
+      st.markdown(tilt_card(emoji, title, desc, "", 170, "h4"), unsafe_allow_html=True)
 
   st.markdown("<br>", unsafe_allow_html=True)
-
   st.markdown(
-      """
-      <div class="glass-card" style="text-align: center;">
-        <p style="font-size: 1.1rem; color: #145A32; margin-bottom: 0.4rem;">
-          <strong>Maintained by Dr. Kisor Mukhopadhyay</strong>
-        </p>
-        <p style="color: #666; margin: 0;">
-          Prabhu Jagatbandhu College • Andul-Mouri, Howrah • Student Welfare Initiative
-        </p>
-      </div>
-      """,
+      _h("""<div class="glass-card" style="text-align: center;">
+        <p style="font-size: 1.1rem; color: #145A32; margin-bottom: 0.4rem;"><strong>Maintained by Dr. Kisor Mukhopadhyay</strong></p>
+        <p style="color: #666; margin: 0;">Prabhu Jagatbandhu College • Andul-Mouri, Howrah • Student Welfare Initiative</p>
+      </div>"""),
       unsafe_allow_html=True,
   )
 
-# --- Footer ---
+
+# --- Footer: a little bookshelf with books that take turns leaning out ---
+_spines = [("#0b3d2a", "#27ae60", 54), ("#7b1d1d", "#d35400", 62), ("#1a3a6b", "#3498db", 48), ("#7d4a0a", "#f39c12", 58),
+           ("#3b2a6b", "#8e44ad", 52), ("#145a32", "#58d68d", 64), ("#5b2c0a", "#b9770e", 50), ("#0e4d5c", "#17a2b8", 60)] * 3
 st.markdown(
-    """
-    <div class="custom-footer">
-      Prabhu Jagatbandhu College • Student Welfare Initiative • Textbook Exchange Platform
-    </div>
-    """,
+    _h('<div class="custom-footer"><div class="shelf">'
+       + "".join(f'<i style="height:{h}px;background:linear-gradient(90deg,{a},{b});--d:{n * 0.35}s"></i>'
+                 for n, (a, b, h) in enumerate(_spines))
+       + "</div><p>Prabhu Jagatbandhu College • Student Welfare Initiative • Textbook Exchange Platform</p></div>"),
     unsafe_allow_html=True,
 )

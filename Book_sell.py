@@ -13,18 +13,18 @@ from PIL import Image
 
 # --- Page Configuration ---
 st.set_page_config(
-    page_title="PJC Textbook Exchange", page_icon="📚", layout="wide"
+    page_title="Gyaan Setu", page_icon="📚", layout="wide"
 )
 
 
 # --- Global 3D "Midnight Library" theme (appearance only; no feature logic here) ---
 THEME_CSS = r"""
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap');
 :root{--em9:#06281b;--em8:#0b3d2a;--em7:#0f5132;--em6:#1e8449;--em5:#27ae60;--gold:#f4c542;--gold2:#f9e79f;--ink:#1d2b24}
 html{scroll-behavior:smooth}
-html,body,[class*="css"]{font-family:'Poppins',sans-serif}
+html,body,[class*="css"]{font-family:'Poppins','Noto Sans Bengali','Noto Sans Devanagari',sans-serif}
 [data-testid="stIconMaterial"],.material-symbols-rounded{font-family:'Material Symbols Rounded' !important}
-h1,h2,h3{font-family:'Playfair Display',serif !important}
+h1,h2,h3{font-family:'Playfair Display','Noto Serif Bengali','Noto Serif Devanagari',serif !important}
 ::selection{background:var(--gold);color:var(--em9)}
 .stApp{color:var(--ink) !important;color-scheme:light;line-height:1.6;background-color:#d3e2cf;background-image:repeating-linear-gradient(0deg,rgba(15,81,50,.05) 0 1px,transparent 1px 36px),radial-gradient(900px 520px at 6% -5%,rgba(39,174,96,.30),transparent 62%),radial-gradient(800px 520px at 100% 8%,rgba(244,197,66,.38),transparent 62%),linear-gradient(180deg,#d9e7d4 0%,#c9dcc5 55%,#e3d9b0 100%);background-attachment:fixed}
 [data-testid="stHeader"]{background:transparent !important}
@@ -57,7 +57,7 @@ hr{border-color:rgba(15,81,50,.18) !important}
 .bk>div{position:absolute;box-sizing:border-box}
 .bk .f{inset:0;transform:translateZ(calc(var(--d)/2));background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 .08em rgba(244,197,66,.7),inset .35em 0 .5em rgba(0,0,0,.28);border-radius:.1em .25em .25em .1em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;text-align:center;padding:.3em;overflow:hidden}
 .bk .f span{font-size:calc(var(--w)*.3);line-height:1}
-.bk .f em{font-style:normal;font-family:'Playfair Display',serif;font-weight:700;font-size:calc(var(--w)*.115);line-height:1.15;color:var(--gold2)}
+.bk .f em{font-style:normal;font-family:'Playfair Display','Noto Serif Bengali','Noto Serif Devanagari',serif;font-weight:700;font-size:calc(var(--w)*.115);line-height:1.15;color:var(--gold2)}
 .bk .k{inset:0;transform:translateZ(calc(var(--d)/-2)) rotateY(180deg);background:linear-gradient(135deg,var(--c2),var(--c1))}
 .bk .s{width:var(--d);height:100%;left:0;top:0;margin-left:calc(var(--d)/-2);transform:rotateY(-90deg);background:linear-gradient(90deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;overflow:hidden}
 .bk .s em{writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;font-size:calc(var(--d)*.42);color:var(--gold2);font-weight:600;letter-spacing:.06em;white-space:nowrap}
@@ -72,9 +72,9 @@ hr{border-color:rgba(15,81,50,.18) !important}
 .sky{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 35% 12%,#f9e79f,transparent),radial-gradient(1.5px 1.5px at 58% 30%,#fff,transparent),radial-gradient(1px 1px at 78% 18%,#fff,transparent),radial-gradient(2px 2px at 92% 40%,#f9e79f,transparent),radial-gradient(1px 1px at 24% 46%,#fff,transparent);animation:twinkle 4s ease-in-out infinite}
 .hero-text{position:relative;z-index:3;max-width:64%}
 .hero-kicker{display:inline-block;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(249,231,159,.4);border-radius:50px;padding:.2rem .8rem;margin-bottom:.6rem;background:rgba(255,255,255,.06)}
-.hero-title{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:800;line-height:1.15;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.4)}
+.hero-title{font-family:'Playfair Display','Noto Serif Bengali','Noto Serif Devanagari',serif;font-size:2.4rem;font-weight:800;line-height:1.15;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.4)}
 .hero-subtitle{color:rgba(255,255,255,.9);margin-top:.5rem;font-size:1rem}
-.hero-college{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero-college{color:var(--gold);font-family:'Playfair Display','Noto Serif Bengali','Noto Serif Devanagari',serif;font-size:1.6rem;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.3)}
 .hero-location{color:rgba(255,255,255,.85);font-size:.88rem;margin-top:.2rem}
 .hero-book-wrap{position:absolute;right:7%;top:1.4rem;perspective:900px;z-index:2;animation:bob 5s ease-in-out infinite;font-size:16px}
 .hero-book{--w:112px;--h:156px;--d:34px;animation:heroSpin 16s linear infinite}
@@ -229,7 +229,7 @@ def hero_html(compact=False):
   right = stack("r", [("#7b1d1d", "#d35400", 96), ("#0b3d2a", "#27ae60", 100)])
   big = "" if compact else (
       '<div class="hero-book-wrap">'
-      + book3d("📚", "PJC Textbook Exchange", "#0b3d2a", "#1e8449", "hero-book")
+      + book3d("📚", "Gyaan Setu", "#0b3d2a", "#1e8449", "hero-book")
       + "</div>"
   )
   kicker = "" if compact else '<div class="hero-kicker">Pass it on • Save more • Read together</div>'
@@ -238,8 +238,8 @@ def hero_html(compact=False):
       <div class="sky"></div>
       <div class="hero-text">
         {kicker}
-        <div class="hero-title">Textbook Exchange Platform</div>
-        <div class="hero-subtitle">Maintained by</div>
+        <div class="hero-title">Gyaan Setu</div>
+        <div class="hero-subtitle">Textbook Exchange Platform &bull; Maintained by</div>
         <div class="hero-college">Prabhu Jagatbandhu College</div>
         <div class="hero-location">Andul-Mouri, Howrah • Pin-711302 &nbsp;|&nbsp; Campus Textbook Exchange Programme</div>
       </div>
@@ -247,7 +247,7 @@ def hero_html(compact=False):
       <div class="stage" aria-hidden="true">
         <div class="floor"></div>
         <div class="gate"><i></i><i></i><i></i><b></b></div>
-        <div class="gate-label">PJC Exchange Hub</div>
+        <div class="gate-label">Exchange Hub</div>
         <div class="person l">👩‍🎓</div><div class="cap l">Seniors pass on</div>
         <div class="person r">👨‍🎓</div><div class="cap r">Juniors save</div>
         {left}{right}{books}{coins}
@@ -288,6 +288,377 @@ def set_background(image_file):
 
 st.markdown("<style>" + _h(THEME_CSS) + "</style>", unsafe_allow_html=True)
 set_background("background.png")
+
+
+# ==========================================================
+# Language support: English / বাংলা / हिन्दी
+# All wording lives in I18N_DATA below ("English ||| Bengali ||| Hindi", one per line).
+# Edit or add lines there to change or extend translations. No feature logic is touched:
+# stored data (book titles, PINs, departments in the sheet...) always stays as entered.
+# ==========================================================
+import re as _re
+from streamlit.delta_generator import DeltaGenerator as _DG
+
+I18N_DATA = r"""
+# Format:  English ||| Bengali ||| Hindi      ("= " prefix = whole-string match only)
+Gyaan Setu ||| জ্ঞান সেতু ||| ज्ञान सेतु
+Textbook Exchange Platform ||| পাঠ্যপুস্তক বিনিময় মঞ্চ ||| पाठ्यपुस्तक विनिमय मंच
+Maintained by ||| পরিচালনায় ||| संचालन
+Prabhu Jagatbandhu College ||| প্রভু জগদ্বন্ধু কলেজ ||| प्रभु जगद्बंधु कॉलेज
+Andul-Mouri ||| আন্দুল-মৌড়ি ||| आंदुल-मौड़ी
+Pin-711302 ||| পিন-৭১১৩০২ ||| पिन-711302
+Campus Textbook Exchange Programme ||| ক্যাম্পাস পাঠ্যপুস্তক বিনিময় কর্মসূচি ||| कैंपस पाठ्यपुस्तक विनिमय कार्यक्रम
+Pass it on • Save more • Read together ||| এগিয়ে দিন • বেশি সাশ্রয় করুন • একসাথে পড়ুন ||| आगे बढ़ाएँ • ज़्यादा बचाएँ • साथ पढ़ें
+Pass it on • Save more ||| এগিয়ে দিন • বেশি সাশ্রয় করুন ||| आगे बढ़ाएँ • ज़्यादा बचाएँ
+Seniors pass on ||| সিনিয়ররা এগিয়ে দেয় ||| सीनियर आगे बढ़ाते हैं
+Juniors save ||| জুনিয়ররা সাশ্রয় করে ||| जूनियर बचत करते हैं
+Exchange Hub ||| বিনিময় কেন্দ্র ||| विनिमय केंद्र
+Welcome to the official peer-to-peer textbook & reference book marketplace for students. ||| শিক্ষার্থীদের জন্য পাঠ্যবই ও রেফারেন্স বইয়ের অফিসিয়াল পিয়ার-টু-পিয়ার বাজারে স্বাগতম। ||| विद्यार्थियों के लिए पाठ्यपुस्तकों और संदर्भ पुस्तकों के आधिकारिक पीयर-टू-पीयर बाज़ार में आपका स्वागत है।
+Pass down your old books to juniors at affordable prices and buy what you need directly from your seniors! ||| পুরনো বই জুনিয়রদের হাতে সাশ্রয়ী দামে তুলে দিন, আর প্রয়োজনীয় বই সরাসরি সিনিয়রদের কাছ থেকে কিনুন! ||| अपनी पुरानी किताबें जूनियर्स को किफ़ायती दाम पर दें और ज़रूरी किताबें सीधे सीनियर्स से खरीदें!
+Dr. Kisor Mukhopadhyay ||| ডঃ কিশোর মুখোপাধ্যায় ||| डॉ. किशोर मुखोपाध्याय
+All rights reserved. ||| সর্বস্বত্ব সংরক্ষিত। ||| सर्वाधिकार सुरक्षित।
+Student Welfare Initiative ||| শিক্ষার্থী কল্যাণ উদ্যোগ ||| विद्यार्थी कल्याण पहल
+= Navigation ||| নেভিগেশন ||| नेविगेशन
+Quick User Guide ||| দ্রুত ব্যবহার নির্দেশিকা ||| त्वरित उपयोग मार्गदर्शिका
+How to Use This App ||| এই অ্যাপ কীভাবে ব্যবহার করবেন ||| इस ऐप का उपयोग कैसे करें
+About the Programme ||| কর্মসূচি পরিচিতি ||| कार्यक्रम परिचय
+Browse available books ||| উপলব্ধ বই দেখুন ||| उपलब्ध पुस्तकें देखें
+List a book for sale ||| বিক্রির জন্য বই তালিকাভুক্ত করুন ||| बिक्री के लिए पुस्तक सूचीबद्ध करें
+App reviews and suggestions ||| অ্যাপ রিভিউ ও পরামর্শ ||| ऐप समीक्षा और सुझाव
+Frequently Asked Questions ||| সচরাচর জিজ্ঞাসিত প্রশ্ন ||| अक्सर पूछे जाने वाले प्रश्न
+1. Browse Available Books ||| ১. উপলব্ধ বই দেখুন ||| 1. उपलब्ध पुस्तकें देखें
+Go to **Browse available books** from the main menu. ||| মেইন মেনু থেকে **উপলব্ধ বই দেখুন** -এ যান। ||| मुख्य मेनू से **उपलब्ध पुस्तकें देखें** पर जाएँ।
+Use filters (Department, Semester) or search by title/author. ||| ফিল্টার (বিভাগ, সেমিস্টার) ব্যবহার করুন অথবা নাম/লেখক দিয়ে খুঁজুন। ||| फ़िल्टर (विभाग, सेमेस्टर) का उपयोग करें या शीर्षक/लेखक से खोजें।
+Click **📱 WhatsApp QR** to scan and chat with the seller instantly. ||| **📱 হোয়াটসঅ্যাপ QR** ক্লিক করে স্ক্যান করুন এবং সঙ্গে সঙ্গে বিক্রেতার সাথে কথা বলুন। ||| **📱 व्हाट्सऐप QR** पर क्लिक करके स्कैन करें और तुरंत विक्रेता से बात करें।
+See book photos when sellers have uploaded them! ||| বিক্রেতারা ছবি দিলে বইয়ের ছবিও দেখতে পাবেন! ||| विक्रेता ने फ़ोटो डाली हो तो किताब की तस्वीरें भी देखें!
+2. List Your Old Book ||| ২. আপনার পুরনো বই তালিকাভুক্ত করুন ||| 2. अपनी पुरानी किताब सूचीबद्ध करें
+Select **List a book for sale**. ||| **বিক্রির জন্য বই তালিকাভুক্ত করুন** বেছে নিন। ||| **बिक्री के लिए पुस्तक सूचीबद्ध करें** चुनें।
+Fill out the book details, price, and your contact info. ||| বইয়ের বিবরণ, দাম ও আপনার যোগাযোগের তথ্য পূরণ করুন। ||| पुस्तक का विवरण, कीमत और अपनी संपर्क जानकारी भरें।
+**Upload a clear photo** of your book (optional but highly recommended). ||| বইয়ের একটি **স্পষ্ট ছবি আপলোড করুন** (ঐচ্ছিক, তবে খুবই কাম্য)। ||| अपनी किताब की **साफ़ फ़ोटो अपलोड करें** (वैकल्पिक, पर अत्यंत अनुशंसित)।
+*Important:* Set a **4-digit PIN** and a **Secret Recovery Word** so you can manage or edit your listing later. ||| *গুরুত্বপূর্ণ:* একটি **৪ সংখ্যার পিন** ও একটি **গোপন পুনরুদ্ধার শব্দ** দিন, যাতে পরে আপনার তালিকা পরিচালনা বা সম্পাদনা করতে পারেন। ||| *महत्वपूर्ण:* एक **4-अंकीय पिन** और एक **गुप्त रिकवरी शब्द** सेट करें ताकि आप बाद में अपनी लिस्टिंग संभाल या संपादित कर सकें।
+3. Edit or Mark as Sold ||| ৩. সম্পাদনা করুন বা বিক্রীত চিহ্নিত করুন ||| 3. संपादित करें या बिका हुआ चिह्नित करें
+Under **Browse available books**, click **Mark as Sold** or **Edit Listing** on your post. ||| **উপলব্ধ বই দেখুন** -এর নিচে আপনার পোস্টে **বিক্রীত চিহ্নিত করুন** বা **তালিকা সম্পাদনা** ক্লিক করুন। ||| **उपलब्ध पुस्तकें देखें** में अपनी पोस्ट पर **बिका हुआ चिह्नित करें** या **लिस्टिंग संपादित करें** पर क्लिक करें।
+Enter your 4-digit PIN to confirm. ||| নিশ্চিত করতে আপনার ৪ সংখ্যার পিন দিন। ||| पुष्टि के लिए अपना 4-अंकीय पिन डालें।
+Forgot your PIN? Click **🔄 Forgot PIN?** and use your Secret Recovery Word to generate a new one. ||| পিন ভুলে গেছেন? **🔄 পিন ভুলে গেছেন?** ক্লিক করে গোপন পুনরুদ্ধার শব্দ দিয়ে নতুন পিন তৈরি করুন। ||| पिन भूल गए? **🔄 पिन भूल गए?** पर क्लिक करें और गुप्त रिकवरी शब्द से नया पिन बनाएँ।
+4. Read the FAQs ||| ৪. সচরাচর জিজ্ঞাসা পড়ুন ||| 4. अक्सर पूछे जाने वाले प्रश्न पढ़ें
+Open the **Frequently Asked Questions** tab for quick answers about listing, photos, PINs and more! ||| তালিকাভুক্তি, ছবি, পিন ইত্যাদি বিষয়ে দ্রুত উত্তরের জন্য **সচরাচর জিজ্ঞাসিত প্রশ্ন** ট্যাব খুলুন! ||| लिस्टिंग, फ़ोटो, पिन आदि के त्वरित उत्तरों के लिए **अक्सर पूछे जाने वाले प्रश्न** टैब खोलें!
+Browse Available Text / Reference Books ||| উপলব্ধ পাঠ্য / রেফারেন্স বই দেখুন ||| उपलब्ध पाठ्य / संदर्भ पुस्तकें देखें
+No books are currently listed. ||| এখন কোনো বই তালিকাভুক্ত নেই। ||| अभी कोई पुस्तक सूचीबद्ध नहीं है।
+No active books available right now. Check back later or list your old book! ||| এই মুহূর্তে কোনো বই উপলব্ধ নেই। পরে আবার দেখুন বা আপনার পুরনো বই তালিকাভুক্ত করুন! ||| अभी कोई पुस्तक उपलब्ध नहीं है। बाद में देखें या अपनी पुरानी किताब सूचीबद्ध करें!
+Search by Title, Author, or Institution ||| নাম, লেখক বা প্রতিষ্ঠান দিয়ে খুঁজুন ||| शीर्षक, लेखक या संस्थान से खोजें
+Filter by Department ||| বিভাগ অনুযায়ী ফিল্টার ||| विभाग के अनुसार फ़िल्टर
+Filter by Semester ||| সেমিস্টার অনুযায়ী ফিল্টার ||| सेमेस्टर के अनुसार फ़िल्टर
+Showing ||| &#8203; ||| &#8203;
+available book(s) ||| টি বই উপলব্ধ ||| पुस्तकें उपलब्ध
+**Department:** ||| **বিভাগ:** ||| **विभाग:**
+**Semester:** ||| **সেমিস্টার:** ||| **सेमेस्टर:**
+**District:** ||| **জেলা:** ||| **ज़िला:**
+**Institution:** ||| **প্রতিষ্ঠান:** ||| **संस्थान:**
+**Seller:** ||| **বিক্রেতা:** ||| **विक्रेता:**
+Contact: ||| যোগাযোগ: ||| संपर्क:
+WhatsApp QR ||| হোয়াটসঅ্যাপ QR ||| व्हाट्सऐप QR
+Scan with phone ||| ফোন দিয়ে স্ক্যান করুন ||| फ़ोन से स्कैन करें
+>Like New</span> ||| >নতুনের মতো</span> ||| >नई जैसी</span>
+>Good</span> ||| >ভালো</span> ||| >अच्छी</span>
+>Fair / Heavily Used</span> ||| >মোটামুটি / বেশি ব্যবহৃত</span> ||| >ठीक-ठाक / अधिक उपयोग की हुई</span>
+= Like New ||| নতুনের মতো ||| नई जैसी
+= Good ||| ভালো ||| अच्छी
+= Fair / Heavily Used ||| মোটামুটি / বেশি ব্যবহৃত ||| ठीक-ठाक / अधिक उपयोग की हुई
+= All ||| সব ||| सभी
+Edit Listing Details ||| তালিকার বিবরণ সম্পাদনা ||| लिस्टिंग का विवरण संपादित करें
+Edit Listing ||| তালিকা সম্পাদনা ||| लिस्टिंग संपादित करें
+Mark as Sold ||| বিক্রীত চিহ্নিত করুন ||| बिका हुआ चिह्नित करें
+Forgot PIN? ||| পিন ভুলে গেছেন? ||| पिन भूल गए?
+Enter PIN to Edit: ||| সম্পাদনার জন্য পিন দিন: ||| संपादन के लिए पिन डालें:
+Verify & Edit ||| যাচাই করে সম্পাদনা করুন ||| सत्यापित करें और संपादित करें
+Incorrect PIN! Action denied. ||| ভুল পিন! কাজটি অনুমোদিত নয়। ||| गलत पिन! कार्रवाई अस्वीकृत।
+Incorrect PIN! ||| ভুল পিন! ||| गलत पिन!
+Enter Seller PIN: ||| বিক্রেতার পিন দিন: ||| विक्रेता का पिन डालें:
+Confirm Sold ||| বিক্রয় নিশ্চিত করুন ||| बिक्री की पुष्टि करें
+Book successfully marked as sold! ||| বইটি সফলভাবে বিক্রীত হিসেবে চিহ্নিত হয়েছে! ||| पुस्तक सफलतापूर्वक बिकी हुई चिह्नित हो गई!
+Error updating status: ||| স্ট্যাটাস আপডেটে ত্রুটি: ||| स्थिति अपडेट करने में त्रुटि:
+Enter your Secret Recovery Word: ||| আপনার গোপন পুনরুদ্ধার শব্দ দিন: ||| अपना गुप्त रिकवरी शब्द डालें:
+Set when you listed the book ||| বই তালিকাভুক্ত করার সময় যা দিয়েছিলেন ||| जो किताब सूचीबद्ध करते समय सेट किया था
+Regenerate New PIN ||| নতুন পিন তৈরি করুন ||| नया पिन बनाएँ
+Verified! Your new 4-digit PIN is: ||| যাচাই সম্পন্ন! আপনার নতুন ৪ সংখ্যার পিন: ||| सत्यापित! आपका नया 4-अंकीय पिन है:
+Please save it securely! ||| দয়া করে এটি নিরাপদে সংরক্ষণ করুন! ||| कृपया इसे सुरक्षित रखें!
+Error resetting PIN: ||| পিন রিসেটে ত্রুটি: ||| पिन रीसेट करने में त्रुटि:
+Incorrect Secret Recovery Word! Access denied. ||| ভুল গোপন পুনরুদ্ধার শব্দ! প্রবেশাধিকার অস্বীকৃত। ||| गलत गुप्त रिकवरी शब्द! प्रवेश अस्वीकृत।
+Book Title ||| বইয়ের নাম ||| पुस्तक का शीर्षक
+Author / Publisher ||| লেখক / প্রকাশক ||| लेखक / प्रकाशक
+Department / Stream ||| বিভাগ / শাখা ||| विभाग / स्ट्रीम
+Target Semester ||| লক্ষ্য সেমিস্টার ||| लक्षित सेमेस्टर
+Select District ||| জেলা বেছে নিন ||| ज़िला चुनें
+= District ||| জেলা ||| ज़िला
+Expected Price (₹) ||| প্রত্যাশিত দাম (₹) ||| अपेक्षित कीमत (₹)
+Book Condition ||| বইয়ের অবস্থা ||| पुस्तक की स्थिति
+Your Full Name ||| আপনার পুরো নাম ||| आपका पूरा नाम
+Your WhatsApp Number or Email ||| আপনার হোয়াটসঅ্যাপ নম্বর বা ইমেইল ||| आपका व्हाट्सऐप नंबर या ईमेल
+Institution / Other ||| প্রতিষ্ঠান / অন্যান্য ||| संस्थान / अन्य
+Update 4-digit PIN ||| ৪ সংখ্যার পিন আপডেট করুন ||| 4-अंकीय पिन अपडेट करें
+Update Secret Recovery Word ||| গোপন পুনরুদ্ধার শব্দ আপডেট করুন ||| गुप्त रिकवरी शब्द अपडेट करें
+**Update Book Photo** (optional) ||| **বইয়ের ছবি আপডেট করুন** (ঐচ্ছিক) ||| **पुस्तक की फ़ोटो अपडेट करें** (वैकल्पिक)
+Upload a new photo of the book ||| বইয়ের নতুন ছবি আপলোড করুন ||| पुस्तक की नई फ़ोटो अपलोड करें
+Keep existing photo (if any) ||| বিদ্যমান ছবি রাখুন (যদি থাকে) ||| मौजूदा फ़ोटो रखें (यदि हो)
+Save All Changes ||| সব পরিবর্তন সংরক্ষণ করুন ||| सभी बदलाव सहेजें
+Listing fully updated successfully! ||| তালিকা সম্পূর্ণভাবে আপডেট হয়েছে! ||| लिस्टिंग पूरी तरह सफलतापूर्वक अपडेट हो गई!
+Error updating listing: ||| তালিকা আপডেটে ত্রুটি: ||| लिस्टिंग अपडेट करने में त्रुटि:
+Sell Your Old Textbooks / Reference Books ||| আপনার পুরনো পাঠ্য / রেফারেন্স বই বিক্রি করুন ||| अपनी पुरानी पाठ्य / संदर्भ पुस्तकें बेचें
+Tip: ||| পরামর্শ: ||| सुझाव:
+Upload a clear photo of your book — listings with photos get significantly more responses! ||| আপনার বইয়ের একটি স্পষ্ট ছবি দিন — ছবিসহ তালিকায় অনেক বেশি সাড়া মেলে! ||| अपनी किताब की साफ़ फ़ोटो डालें — फ़ोटो वाली लिस्टिंग को कहीं ज़्यादा प्रतिक्रियाएँ मिलती हैं!
+Set a 4-digit PIN to close/edit this listing ||| এই তালিকা বন্ধ/সম্পাদনার জন্য ৪ সংখ্যার পিন দিন ||| इस लिस्टिंग को बंद/संपादित करने के लिए 4-अंकीय पिन सेट करें
+e.g. 1234 ||| যেমন ১২৩৪ ||| जैसे 1234
+e.g., 9876543210 or email@domain.com ||| যেমন ৯৮৭৬৫৪৩২১০ বা email@domain.com ||| जैसे 9876543210 या email@domain.com
+e.g., Prabhu Jagatbandhu College ||| যেমন প্রভু জগদ্বন্ধু কলেজ ||| जैसे प्रभु जगद्बंधु कॉलेज
+Set a Secret Recovery Word (for password reset) ||| একটি গোপন পুনরুদ্ধার শব্দ দিন (পিন রিসেটের জন্য) ||| एक गुप्त रिकवरी शब्द सेट करें (पिन रीसेट के लिए)
+e.g., your pet's name or secret phrase ||| যেমন আপনার পোষ্যের নাম বা গোপন বাক্য ||| जैसे आपके पालतू का नाम या कोई गुप्त वाक्यांश
+**📸 Book Photo** (highly recommended) ||| **📸 বইয়ের ছবি** (খুবই কাম্য) ||| **📸 पुस्तक की फ़ोटो** (अत्यंत अनुशंसित)
+Upload a clear photo of the book cover / pages ||| বইয়ের প্রচ্ছদ / পাতার একটি স্পষ্ট ছবি আপলোড করুন ||| पुस्तक के कवर / पन्नों की साफ़ फ़ोटो अपलोड करें
+Images are automatically resized & compressed for fast loading. ||| দ্রুত লোডের জন্য ছবি স্বয়ংক্রিয়ভাবে ছোট ও সংকুচিত করা হয়। ||| तेज़ लोडिंग के लिए तस्वीरें अपने-आप छोटी और संपीड़ित हो जाती हैं।
+Post Listing ||| তালিকা প্রকাশ করুন ||| लिस्टिंग पोस्ट करें
+⚠️ Note: All listings are monitored. Uploading abusive, plagiarized, or inappropriate material will result in a permanent ban and reporting to college authorities. ||| ⚠️ দ্রষ্টব্য: সব তালিকা পর্যবেক্ষণ করা হয়। আপত্তিকর, চুরি করা বা অনুপযুক্ত উপাদান আপলোড করলে স্থায়ী নিষেধাজ্ঞা ও কলেজ কর্তৃপক্ষকে জানানো হবে। ||| ⚠️ ध्यान दें: सभी लिस्टिंग की निगरानी की जाती है। अपमानजनक, चोरी की गई या अनुचित सामग्री डालने पर स्थायी प्रतिबंध लगेगा और कॉलेज प्रशासन को सूचित किया जाएगा।
+Please fill in all required fields, including the PIN and Secret Recovery Word. ||| পিন ও গোপন পুনরুদ্ধার শব্দসহ সব আবশ্যিক ঘর পূরণ করুন। ||| कृपया पिन और गुप्त रिकवरी शब्द सहित सभी आवश्यक फ़ील्ड भरें।
+⚠️ Your submission contains prohibited or inappropriate language. Please review and try again. ||| ⚠️ আপনার জমা দেওয়া লেখায় নিষিদ্ধ বা অনুপযুক্ত ভাষা আছে। অনুগ্রহ করে দেখে আবার চেষ্টা করুন। ||| ⚠️ आपकी प्रविष्टि में निषिद्ध या अनुचित भाषा है। कृपया जाँचकर फिर कोशिश करें।
+Success! Your book has been listed securely with your PIN and Secret Recovery Word. ||| সফল! আপনার বই পিন ও গোপন পুনরুদ্ধার শব্দসহ নিরাপদে তালিকাভুক্ত হয়েছে। ||| सफल! आपकी पुस्तक पिन और गुप्त रिकवरी शब्द के साथ सुरक्षित रूप से सूचीबद्ध हो गई है।
+Photo uploaded successfully! ||| ছবি সফলভাবে আপলোড হয়েছে! ||| फ़ोटो सफलतापूर्वक अपलोड हो गई!
+Failed to save listing: ||| তালিকা সংরক্ষণ ব্যর্থ: ||| लिस्टिंग सहेजने में विफल:
+App Reviews & Modification Suggestions ||| অ্যাপ রিভিউ ও পরিবর্তনের পরামর্শ ||| ऐप समीक्षा और सुधार सुझाव
+We'd love to hear your thoughts! Let us know how your experience has been or suggest new features you'd like to see added to this platform. ||| আপনার মতামত জানতে চাই! আপনার অভিজ্ঞতা কেমন হলো জানান বা নতুন কোনো ফিচারের পরামর্শ দিন। ||| हम आपके विचार जानना चाहते हैं! अपना अनुभव बताएँ या इस प्लेटफ़ॉर्म में जोड़ने के लिए नई सुविधाएँ सुझाएँ।
+Leave Your Feedback ||| আপনার মতামত দিন ||| अपनी प्रतिक्रिया दें
+Your Name / Student ID ||| আপনার নাম / ছাত্র আইডি ||| आपका नाम / छात्र आईडी
+Your Department ||| আপনার বিভাগ ||| आपका विभाग
+= Rating* ||| রেটিং* ||| रेटिंग*
+(5/5 - Excellent) ||| (৫/৫ - চমৎকার) ||| (5/5 - उत्कृष्ट)
+(4/5 - Very Good) ||| (৪/৫ - অতি উত্তম) ||| (4/5 - बहुत अच्छा)
+(3/5 - Average) ||| (৩/৫ - মোটামুটি) ||| (3/5 - औसत)
+(2/5 - Needs Improvement) ||| (২/৫ - উন্নতি প্রয়োজন) ||| (2/5 - सुधार की आवश्यकता)
+(1/5 - Poor) ||| (১/৫ - খারাপ) ||| (1/5 - खराब)
+Your Review or Suggested Modifications ||| আপনার রিভিউ বা প্রস্তাবিত পরিবর্তন ||| आपकी समीक्षा या सुझाए गए बदलाव
+Share what works well or what features should be added... ||| কী ভালো কাজ করছে বা কোন ফিচার যোগ করা উচিত তা জানান... ||| बताएँ क्या अच्छा काम करता है या कौन-सी सुविधाएँ जोड़ी जानी चाहिए...
+Submit Review ||| রিভিউ জমা দিন ||| समीक्षा जमा करें
+Please fill in your name and review details. ||| অনুগ্রহ করে আপনার নাম ও রিভিউ লিখুন। ||| कृपया अपना नाम और समीक्षा विवरण भरें।
+⚠️ Your feedback contains prohibited language. Please revise it. ||| ⚠️ আপনার মতামতে নিষিদ্ধ ভাষা আছে। অনুগ্রহ করে সংশোধন করুন। ||| ⚠️ आपकी प्रतिक्रिया में निषिद्ध भाषा है। कृपया इसे सुधारें।
+Thank you! Your review and suggestions have been recorded. ||| ধন্যবাদ! আপনার রিভিউ ও পরামর্শ নথিভুক্ত হয়েছে। ||| धन्यवाद! आपकी समीक्षा और सुझाव दर्ज कर लिए गए हैं।
+Failed to submit review: ||| রিভিউ জমা দিতে ব্যর্থ: ||| समीक्षा जमा करने में विफल:
+Community Feedback & Suggestions ||| সম্প্রদায়ের মতামত ও পরামর্শ ||| समुदाय की प्रतिक्रियाएँ और सुझाव
+No reviews yet. Be the first to share your feedback! ||| এখনো কোনো রিভিউ নেই। প্রথম মতামতটি আপনিই দিন! ||| अभी कोई समीक्षा नहीं है। अपनी प्रतिक्रिया देने वाले पहले व्यक्ति बनें!
+About Gyaan Setu ||| জ্ঞান সেতু সম্পর্কে ||| ज्ञान सेतु के बारे में
+A student welfare initiative that helps students of West Bengal save money by reusing textbooks & reference books sustainably. ||| একটি শিক্ষার্থী কল্যাণ উদ্যোগ, যা পাঠ্যবই ও রেফারেন্স বই পুনর্ব্যবহারের মাধ্যমে পশ্চিমবঙ্গের শিক্ষার্থীদের অর্থ সাশ্রয়ে সাহায্য করে। ||| एक विद्यार्थी कल्याण पहल जो पाठ्यपुस्तकों और संदर्भ पुस्तकों के टिकाऊ पुनः उपयोग से पश्चिम बंगाल के विद्यार्थियों को पैसे बचाने में मदद करती है।
+Books of every department • hover to pause ||| প্রতিটি বিভাগের বই • থামাতে ওপরে কার্সার রাখুন ||| हर विभाग की पुस्तकें • रोकने के लिए ऊपर माउस रखें
+<em>Physics</em> ||| <em>পদার্থবিজ্ঞান</em> ||| <em>भौतिकी</em>
+<em>Chemistry</em> ||| <em>রসায়ন</em> ||| <em>रसायन</em>
+<em>Mathematics</em> ||| <em>গণিত</em> ||| <em>गणित</em>
+<em>Computer Sc.</em> ||| <em>কম্পিউটার বিজ্ঞান</em> ||| <em>कंप्यूटर विज्ञान</em>
+<em>Botany</em> ||| <em>উদ্ভিদবিদ্যা</em> ||| <em>वनस्पति विज्ञान</em>
+<em>Zoology</em> ||| <em>প্রাণিবিদ্যা</em> ||| <em>प्राणि विज्ञान</em>
+<em>History</em> ||| <em>ইতিহাস</em> ||| <em>इतिहास</em>
+<em>Commerce</em> ||| <em>বাণিজ্য</em> ||| <em>वाणिज्य</em>
+Pass It On ||| এগিয়ে দিন ||| आगे बढ़ाएँ
+Sell your old semester books to juniors at fair prices and free up your shelf space. ||| আপনার পুরনো সেমিস্টারের বই জুনিয়রদের ন্যায্য দামে বিক্রি করুন এবং তাক খালি করুন। ||| अपनी पुरानी सेमेस्टर की किताबें जूनियर्स को उचित दाम पर बेचें और अलमारी में जगह बनाएँ।
+Save Money ||| টাকা বাঁচান ||| पैसे बचाएँ
+Buy quality used textbooks directly from seniors — far cheaper than new copies. ||| সিনিয়রদের কাছ থেকে সরাসরি ভালো মানের পুরনো পাঠ্যবই কিনুন — নতুন বইয়ের চেয়ে অনেক সস্তা। ||| सीनियर्स से सीधे अच्छी हालत की पुरानी पाठ्यपुस्तकें खरीदें — नई किताबों से कहीं सस्ती।
+Instant Contact ||| তাৎক্ষণিক যোগাযোগ ||| तुरंत संपर्क
+Scan the WhatsApp QR on any listing and chat with the seller in seconds. ||| যেকোনো তালিকার হোয়াটসঅ্যাপ QR স্ক্যান করে কয়েক সেকেন্ডে বিক্রেতার সাথে কথা বলুন। ||| किसी भी लिस्टिंग का व्हाट्सऐप QR स्कैन करें और कुछ ही सेकंड में विक्रेता से बात करें।
+How It Works ||| কীভাবে কাজ করে ||| यह कैसे काम करता है
+List or Browse ||| তালিকাভুক্ত করুন বা দেখুন ||| सूचीबद्ध करें या देखें
+Sellers upload book details + photo. Buyers filter by dept / semester. ||| বিক্রেতারা বইয়ের বিবরণ ও ছবি আপলোড করেন। ক্রেতারা বিভাগ / সেমিস্টার দিয়ে ফিল্টার করেন। ||| विक्रेता पुस्तक का विवरण और फ़ोटो अपलोड करते हैं। खरीदार विभाग / सेमेस्टर से फ़िल्टर करते हैं।
+Secure PIN ||| নিরাপদ পিন ||| सुरक्षित पिन
+Every listing is protected by a 4-digit PIN + secret recovery word. ||| প্রতিটি তালিকা ৪ সংখ্যার পিন ও গোপন পুনরুদ্ধার শব্দ দিয়ে সুরক্ষিত। ||| हर लिस्टिंग 4-अंकीय पिन और गुप्त रिकवरी शब्द से सुरक्षित है।
+WhatsApp Connect ||| হোয়াটসঅ্যাপে যোগাযোগ ||| व्हाट्सऐप से संपर्क
+One-tap QR code opens a pre-filled chat with the seller. ||| এক ট্যাপের QR কোড বিক্রেতার সাথে আগে থেকে লেখা বার্তাসহ চ্যাট খুলে দেয়। ||| एक टैप का QR कोड विक्रेता के साथ पहले से भरा हुआ चैट खोल देता है।
+Mark Sold ||| বিক্রীত চিহ্নিত ||| बिका हुआ चिह्नित
+Seller marks the book sold with PIN — listing disappears from browse. ||| বিক্রেতা পিন দিয়ে বইটি বিক্রীত চিহ্নিত করেন — তালিকাটি তালিকা থেকে সরে যায়। ||| विक्रेता पिन से पुस्तक को बिका हुआ चिह्नित करता है — लिस्टिंग सूची से हट जाती है।
+How It Works ||| কীভাবে কাজ করে ||| यह कैसे काम करता है
+Quick answers about buying, selling and managing books on Gyaan Setu. ||| জ্ঞান সেতুতে বই কেনা, বেচা ও পরিচালনা নিয়ে দ্রুত উত্তর। ||| ज्ञान सेतु पर किताबें खरीदने, बेचने और संभालने के त्वरित उत्तर।
+About the platform ||| প্ল্যাটফর্ম সম্পর্কে ||| प्लेटफ़ॉर्म के बारे में
+Buying a book ||| বই কেনা ||| किताब खरीदना
+Selling a book ||| বই বেচা ||| किताब बेचना
+Managing your listing ||| আপনার তালিকা পরিচালনা ||| अपनी लिस्टिंग संभालना
+Community ||| সম্প্রদায় ||| समुदाय
+What is Gyaan Setu? ||| জ্ঞান সেতু কী? ||| ज्ञान सेतु क्या है?
+It is a student welfare initiative maintained by **Prabhu Jagatbandhu College**. It helps students pass down their old textbooks and reference books to juniors at affordable prices, or buy what they need directly from seniors, sustainably. ||| এটি **প্রভু জগদ্বন্ধু কলেজ** পরিচালিত একটি শিক্ষার্থী কল্যাণ উদ্যোগ। এটি শিক্ষার্থীদের পুরনো পাঠ্য ও রেফারেন্স বই জুনিয়রদের সাশ্রয়ী দামে তুলে দিতে, বা প্রয়োজনীয় বই সরাসরি সিনিয়রদের কাছ থেকে টেকসইভাবে কিনতে সাহায্য করে। ||| यह **प्रभु जगद्बंधु कॉलेज** द्वारा संचालित एक विद्यार्थी कल्याण पहल है। यह विद्यार्थियों को अपनी पुरानी पाठ्य और संदर्भ पुस्तकें जूनियर्स को किफ़ायती दाम पर देने, या ज़रूरी किताबें सीधे सीनियर्स से खरीदने में मदद करती है।
+Who maintains it and where is the college? ||| কে এটি পরিচালনা করে এবং কলেজটি কোথায়? ||| इसे कौन संचालित करता है और कॉलेज कहाँ है?
+The platform is maintained by **Prabhu Jagatbandhu College** (Andul-Mouri, Howrah, Pin-711302) as a student welfare initiative managed by **Dr. Kisor Mukhopadhyay**. ||| প্ল্যাটফর্মটি **প্রভু জগদ্বন্ধু কলেজ** (আন্দুল-মৌড়ি, হাওড়া, পিন-৭১১৩০২) একটি শিক্ষার্থী কল্যাণ উদ্যোগ হিসেবে পরিচালনা করে, যার দায়িত্বে **ডঃ কিশোর মুখোপাধ্যায়**। ||| यह प्लेटफ़ॉर्म **प्रभु जगद्बंधु कॉलेज** (आंदुल-मौड़ी, हावड़ा, पिन-711302) द्वारा एक विद्यार्थी कल्याण पहल के रूप में संचालित है, जिसका प्रबंधन **डॉ. किशोर मुखोपाध्याय** करते हैं।
+How many departments are covered? ||| কতগুলি বিভাগ অন্তর্ভুক্ত? ||| कितने विभाग शामिल हैं?
+Open **Browse available books** from the sidebar. Filter listings by department or semester, or search by title or author. When you find a book you like, use the **📱 WhatsApp QR** button to contact the seller. ||| সাইডবার থেকে **উপলব্ধ বই দেখুন** খুলুন। বিভাগ বা সেমিস্টার দিয়ে ফিল্টার করুন, বা নাম/লেখক দিয়ে খুঁজুন। পছন্দের বই পেলে বিক্রেতার সাথে যোগাযোগ করতে **📱 হোয়াটসঅ্যাপ QR** বোতাম ব্যবহার করুন। ||| साइडबार से **उपलब्ध पुस्तकें देखें** खोलें। विभाग या सेमेस्टर से लिस्टिंग फ़िल्टर करें, या शीर्षक/लेखक से खोजें। पसंद की किताब मिलने पर विक्रेता से संपर्क के लिए **📱 व्हाट्सऐप QR** बटन का उपयोग करें।
+How do I find and buy a book? ||| আমি কীভাবে বই খুঁজব ও কিনব? ||| मैं किताब कैसे ढूँढूँ और खरीदूँ?
+How do I contact a seller? ||| বিক্রেতার সাথে কীভাবে যোগাযোগ করব? ||| मैं विक्रेता से कैसे संपर्क करूँ?
+Click the **📱 WhatsApp QR** button next to any listing. It generates a QR code with a pre-filled message. Scan it with your phone camera to chat directly with the seller on WhatsApp. ||| যেকোনো তালিকার পাশের **📱 হোয়াটসঅ্যাপ QR** বোতামে ক্লিক করুন। এটি আগে থেকে লেখা বার্তাসহ একটি QR কোড তৈরি করে। ফোনের ক্যামেরায় স্ক্যান করে সরাসরি হোয়াটসঅ্যাপে বিক্রেতার সাথে কথা বলুন। ||| किसी भी लिस्टिंग के बगल में **📱 व्हाट्सऐप QR** बटन पर क्लिक करें। यह पहले से भरे संदेश वाला QR कोड बनाता है। फ़ोन कैमरे से स्कैन करके सीधे व्हाट्सऐप पर विक्रेता से बात करें।
+Can I see what the book actually looks like? ||| বইটি আসলে কেমন দেখতে তা কি দেখা যায়? ||| क्या मैं देख सकता/सकती हूँ कि किताब असल में कैसी है?
+Many listings include a photo of the actual book. Sellers upload these themselves, so look for the picture on the left of each listing. ||| অনেক তালিকায় আসল বইয়ের ছবি থাকে। বিক্রেতারা নিজেরাই এগুলি আপলোড করেন, তাই প্রতিটি তালিকার বাঁ দিকে ছবিটি দেখুন। ||| कई लिस्टिंग में असली किताब की फ़ोटो होती है। विक्रेता इन्हें खुद अपलोड करते हैं, इसलिए हर लिस्टिंग के बाईं ओर तस्वीर देखें।
+How do I list a book for sale? ||| বিক্রির জন্য বই কীভাবে তালিকাভুক্ত করব? ||| बिक्री के लिए किताब कैसे सूचीबद्ध करूँ?
+Go to **List a book for sale** in the sidebar. Fill in your book details and price, add your WhatsApp number or email, set a 4-digit PIN with a Secret Recovery Word, and optionally upload a clear photo of the book. ||| সাইডবারে **বিক্রির জন্য বই তালিকাভুক্ত করুন** -এ যান। বইয়ের বিবরণ ও দাম দিন, হোয়াটসঅ্যাপ নম্বর বা ইমেইল দিন, গোপন পুনরুদ্ধার শব্দসহ ৪ সংখ্যার পিন ঠিক করুন, এবং চাইলে বইয়ের একটি স্পষ্ট ছবি আপলোড করুন। ||| साइडबार में **बिक्री के लिए पुस्तक सूचीबद्ध करें** पर जाएँ। पुस्तक का विवरण और कीमत भरें, व्हाट्सऐप नंबर या ईमेल दें, गुप्त रिकवरी शब्द के साथ 4-अंकीय पिन सेट करें, और चाहें तो किताब की साफ़ फ़ोटो अपलोड करें।
+Is a photo required? ||| ছবি কি আবশ্যিক? ||| क्या फ़ोटो ज़रूरी है?
+No, a photo is optional, but a clear photo makes your listing much more attractive to buyers. ||| না, ছবি ঐচ্ছিক, তবে স্পষ্ট ছবি আপনার তালিকাকে ক্রেতাদের কাছে অনেক বেশি আকর্ষণীয় করে। ||| नहीं, फ़ोटो वैकल्पिक है, पर साफ़ फ़ोटो आपकी लिस्टिंग को खरीदारों के लिए कहीं अधिक आकर्षक बनाती है।
+Why do I need a PIN and a Secret Recovery Word? ||| পিন ও গোপন পুনরুদ্ধার শব্দ কেন দরকার? ||| पिन और गुप्त रिकवरी शब्द क्यों ज़रूरी हैं?
+They protect your listing. Only someone who knows the 4-digit PIN can edit your listing or mark it as sold. The Secret Recovery Word lets you get a new PIN if you forget it. ||| এগুলি আপনার তালিকা সুরক্ষিত রাখে। ৪ সংখ্যার পিন যিনি জানেন কেবল তিনিই তালিকা সম্পাদনা করতে বা বিক্রীত চিহ্নিত করতে পারেন। পিন ভুলে গেলে গোপন পুনরুদ্ধার শব্দ দিয়ে নতুন পিন পাওয়া যায়। ||| ये आपकी लिस्टिंग की सुरक्षा करते हैं। केवल 4-अंकीय पिन जानने वाला ही लिस्टिंग संपादित कर सकता है या उसे बिका हुआ चिह्नित कर सकता है। पिन भूलने पर गुप्त रिकवरी शब्द से नया पिन मिल जाता है।
+I forgot my PIN. What should I do? ||| আমি পিন ভুলে গেছি। কী করব? ||| मैं पिन भूल गया/गई हूँ। क्या करूँ?
+Go to **Browse available books**, click **Mark as Sold** or **Edit Listing** on your book, and then click **🔄 Forgot PIN?**. Enter your Secret Recovery Word and a new PIN is generated automatically. ||| **উপলব্ধ বই দেখুন** -এ গিয়ে আপনার বইয়ে **বিক্রীত চিহ্নিত করুন** বা **তালিকা সম্পাদনা** ক্লিক করুন, তারপর **🔄 পিন ভুলে গেছেন?** ক্লিক করুন। গোপন পুনরুদ্ধার শব্দ দিলে স্বয়ংক্রিয়ভাবে নতুন পিন তৈরি হবে। ||| **उपलब्ध पुस्तकें देखें** में जाकर अपनी किताब पर **बिका हुआ चिह्नित करें** या **लिस्टिंग संपादित करें** क्लिक करें, फिर **🔄 पिन भूल गए?** पर क्लिक करें। गुप्त रिकवरी शब्द डालते ही नया पिन अपने-आप बन जाएगा।
+How do I mark a book as sold? ||| বই বিক্রীত হিসেবে কীভাবে চিহ্নিত করব? ||| किताब को बिका हुआ कैसे चिह्नित करूँ?
+In **Browse available books**, click **Mark as Sold** on your listing and enter your 4-digit seller PIN. The listing is then updated and no longer shows as available. ||| **উপলব্ধ বই দেখুন** -এ আপনার তালিকায় **বিক্রীত চিহ্নিত করুন** ক্লিক করে ৪ সংখ্যার বিক্রেতা পিন দিন। এরপর তালিকা আপডেট হয় এবং আর উপলব্ধ হিসেবে দেখায় না। ||| **उपलब्ध पुस्तकें देखें** में अपनी लिस्टिंग पर **बिका हुआ चिह्नित करें** क्लिक करें और अपना 4-अंकीय विक्रेता पिन डालें। इसके बाद लिस्टिंग अपडेट हो जाती है और उपलब्ध के रूप में नहीं दिखती।
+How do I change the details or photo of my listing? ||| আমার তালিকার বিবরণ বা ছবি কীভাবে বদলাব? ||| अपनी लिस्टिंग का विवरण या फ़ोटो कैसे बदलूँ?
+Click **Edit Listing** on your post in **Browse available books** and enter your 4-digit PIN to confirm. You can then update the details and photo. ||| **উপলব্ধ বই দেখুন** -এ আপনার পোস্টে **তালিকা সম্পাদনা** ক্লিক করে নিশ্চিত করতে ৪ সংখ্যার পিন দিন। তারপর বিবরণ ও ছবি আপডেট করতে পারবেন। ||| **उपलब्ध पुस्तकें देखें** में अपनी पोस्ट पर **लिस्टिंग संपादित करें** क्लिक करें और पुष्टि के लिए 4-अंकीय पिन डालें। फिर आप विवरण और फ़ोटो अपडेट कर सकते हैं।
+What are the community rules? ||| সম্প্রদায়ের নিয়ম কী? ||| समुदाय के नियम क्या हैं?
+All listings are monitored. Abusive, plagiarized or inappropriate material is not allowed and may lead to a permanent ban and reporting to college authorities. ||| সব তালিকা পর্যবেক্ষণ করা হয়। আপত্তিকর, চুরি করা বা অনুপযুক্ত উপাদান অনুমোদিত নয় এবং এর ফলে স্থায়ী নিষেধাজ্ঞা ও কলেজ কর্তৃপক্ষকে জানানো হতে পারে। ||| सभी लिस्टिंग की निगरानी की जाती है। अपमानजनक, चोरी की गई या अनुचित सामग्री की अनुमति नहीं है और इस पर स्थायी प्रतिबंध तथा कॉलेज प्रशासन को सूचना दी जा सकती है।
+How can I give feedback or suggest an improvement? ||| আমি কীভাবে মতামত বা উন্নতির পরামর্শ দেব? ||| मैं प्रतिक्रिया या सुधार का सुझाव कैसे दूँ?
+Open **App reviews and suggestions** from the sidebar to rate the app and share your ideas with the community. ||| অ্যাপটির রেটিং দিতে ও আপনার ভাবনা সবার সাথে ভাগ করতে সাইডবার থেকে **অ্যাপ রিভিউ ও পরামর্শ** খুলুন। ||| ऐप को रेटिंग देने और अपने विचार समुदाय से साझा करने के लिए साइडबार से **ऐप समीक्षा और सुझाव** खोलें।
+Still have a question? ||| আরও কোনো প্রশ্ন আছে? ||| अभी भी कोई प्रश्न है?
+
+departments are listed on the platform, covering Science, Arts, Commerce and professional courses like BBA and Law. You can see them all when listing or filtering books. ||| টি বিভাগ প্ল্যাটফর্মে তালিকাভুক্ত, যার মধ্যে বিজ্ঞান, কলা, বাণিজ্য এবং বিবিএ ও আইনের মতো পেশাগত কোর্স রয়েছে। বই তালিকাভুক্ত বা ফিল্টার করার সময় সবগুলি দেখতে পাবেন। ||| विभाग प्लेटफ़ॉर्म पर सूचीबद्ध हैं, जिनमें विज्ञान, कला, वाणिज्य और बीबीए व विधि जैसे पेशेवर पाठ्यक्रम शामिल हैं। किताब सूचीबद्ध या फ़िल्टर करते समय आप सभी देख सकते हैं।
+Share it on the <em>App reviews and suggestions</em> page and it will reach the platform maintainers. ||| <em>অ্যাপ রিভিউ ও পরামর্শ</em> পাতায় আপনার প্রশ্ন জানান, তা প্ল্যাটফর্ম পরিচালকদের কাছে পৌঁছাবে। ||| <em>ऐप समीक्षा और सुझाव</em> पृष्ठ पर अपना प्रश्न साझा करें, वह प्लेटफ़ॉर्म संचालकों तक पहुँचेगा।
+# --- semesters ---
+1st Semester ||| ১ম সেমিস্টার ||| पहला सेमेस्टर
+2nd Semester ||| ২য় সেমিস্টার ||| दूसरा सेमेस्टर
+3rd Semester ||| ৩য় সেমিস্টার ||| तीसरा सेमेस्टर
+4th Semester ||| ৪র্থ সেমিস্টার ||| चौथा सेमेस्टर
+5th Semester ||| ৫ম সেমিস্টার ||| पाँचवाँ सेमेस्टर
+6th Semester ||| ৬ষ্ঠ সেমিস্টার ||| छठा सेमेस्टर
+7th Semester ||| ৭ম সেমিস্টার ||| सातवाँ सेमेस्टर
+8th Semester ||| ৮ম সেমিস্টার ||| आठवाँ सेमेस्टर
+# --- districts (names inside text are translated too) ---
+Alipurduar ||| আলিপুরদুয়ার ||| अलीपुरद्वार
+Arambagh ||| আরামবাগ ||| आरामबाग
+Bankura ||| বাঁকুড়া ||| बाँकुड़ा
+Basirhat ||| বসিরহাট ||| बशीरहाट
+Birbhum ||| বীরভূম ||| बीरभूम
+Cooch Behar ||| কোচবিহার ||| कूचबिहार
+Dakshin Dinajpur ||| দক্ষিণ দিনাজপুর ||| दक्षिण दिनाजपुर
+Darjeeling ||| দার্জিলিং ||| दार्जिलिंग
+Hooghly ||| হুগলি ||| हुगली
+Howrah ||| হাওড়া ||| हावड़ा
+Jalpaiguri ||| জলপাইগুড়ি ||| जलपाईगुड़ी
+Jangipur ||| জঙ্গিপুর ||| जंगीपुर
+Jhargram ||| ঝাড়গ্রাম ||| झाड़ग्राम
+Kalimpong ||| কালিম্পং ||| कालिम्पोंग
+Kolkata ||| কলকাতা ||| कोलकाता
+Malda ||| মালদা ||| मालदा
+Murshidabad ||| মুর্শিদাবাদ ||| मुर्शिदाबाद
+Nadia ||| নদিয়া ||| नदिया
+North 24 Parganas ||| উত্তর ২৪ পরগনা ||| उत्तर 24 परगना
+Paschim Bardhaman ||| পশ্চিম বর্ধমান ||| पश्चिम बर्धमान
+Paschim Medinipur ||| পশ্চিম মেদিনীপুর ||| पश्चिम मेदिनीपुर
+Purba Bardhaman ||| পূর্ব বর্ধমান ||| पूर्व बर्धमान
+Purba Medinipur ||| পূর্ব মেদিনীপুর ||| पूर्व मेदिनीपुर
+Purulia ||| পুরুলিয়া ||| पुरुलिया
+South 24 Parganas ||| দক্ষিণ ২৪ পরগনা ||| दक्षिण 24 परगना
+Sundarban ||| সুন্দরবন ||| सुंदरबन
+Uttar Dinajpur ||| উত্তর দিনাজপুর ||| उत्तर दिनाजपुर
+# --- departments (whole-string match, so book titles are never altered) ---
+= Physics ||| পদার্থবিজ্ঞান ||| भौतिकी
+= Mathematics ||| গণিত ||| गणित
+= Chemistry ||| রসায়ন ||| रसायन विज्ञान
+= Computer Science ||| কম্পিউটার বিজ্ঞান ||| कंप्यूटर विज्ञान
+= Zoology ||| প্রাণিবিদ্যা ||| प्राणि विज्ञान
+= Botany ||| উদ্ভিদবিদ্যা ||| वनस्पति विज्ञान
+= Anthropology ||| নৃবিজ্ঞান ||| मानव विज्ञान
+= Food & Nutrition ||| খাদ্য ও পুষ্টি ||| खाद्य एवं पोषण
+= Electronics ||| ইলেকট্রনিক্স ||| इलेक्ट्रॉनिक्स
+= Bengali ||| বাংলা ||| बांग्ला
+= English ||| ইংরেজি ||| अंग्रेज़ी
+= History ||| ইতিহাস ||| इतिहास
+= Geography ||| ভূগোল ||| भूगोल
+= Philosophy ||| দর্শন ||| दर्शनशास्त्र
+= Physical Education ||| শারীরশিক্ষা ||| शारीरिक शिक्षा
+= Sanskrit ||| সংস্কৃত ||| संस्कृत
+= Education ||| শিক্ষাবিজ্ঞান ||| शिक्षा शास्त्र
+= Sociology ||| সমাজবিজ্ঞান ||| समाजशास्त्र
+= Psychology ||| মনোবিজ্ঞান ||| मनोविज्ञान
+= Microbiology ||| অণুজীববিজ্ঞান ||| सूक्ष्मजीव विज्ञान
+= Biotechnology / Biochemistry ||| জৈবপ্রযুক্তি / জৈব রসায়ন ||| जैव प्रौद्योगिकी / जैव रसायन
+= Environmental Science ||| পরিবেশবিজ্ঞান ||| पर्यावरण विज्ञान
+= Statistics ||| পরিসংখ্যান ||| सांख्यिकी
+= Geology ||| ভূতত্ত্ব ||| भूविज्ञान
+= Journalism & Mass Communication ||| সাংবাদিকতা ও গণযোগাযোগ ||| पत्रकारिता एवं जनसंचार
+= Library & Information Science ||| গ্রন্থাগার ও তথ্যবিজ্ঞান ||| पुस्तकालय एवं सूचना विज्ञान
+= Urdu ||| উর্দু ||| उर्दू
+= Hindi ||| হিন্দি ||| हिन्दी
+= Arabic ||| আরবি ||| अरबी
+= Law / B.A. LL.B. ||| আইন / বি.এ. এল.এল.বি. ||| विधि / बी.ए. एल.एल.बी.
+= Business Administration (BBA) ||| ব্যবসা প্রশাসন (বিবিএ) ||| व्यवसाय प्रशासन (बीबीए)
+= Commerce / Accountancy ||| বাণিজ্য / হিসাবশাস্ত্র ||| वाणिज्य / लेखा शास्त्र
+= General / Other ||| সাধারণ / অন্যান্য ||| सामान्य / अन्य
+Error loading initial data: ||| প্রাথমিক ডেটা লোড করতে ত্রুটি: ||| प्रारंभिक डेटा लोड करने में त्रुटि:
+"""
+
+_LANG_OPTIONS = ["English", "বাংলা", "हिन्दी"]
+
+
+def _load_i18n():
+  exact, phrases = {}, []
+  for raw in I18N_DATA.strip().splitlines():
+    raw = raw.strip()
+    if not raw or raw.startswith("#"):
+      continue
+    is_exact = raw.startswith("= ")
+    parts = [x.strip() for x in (raw[2:] if is_exact else raw).split("|||")]
+    if len(parts) != 3:
+      continue
+    if is_exact:
+      exact[parts[0]] = (parts[1], parts[2])
+    else:
+      phrases.append(parts)
+  phrases.sort(key=lambda x: -len(x[0]))
+  compiled = [(_re.compile(r"\s+".join(_re.escape(w) for w in en.split())), bn, hi) for en, bn, hi in phrases]
+  return exact, compiled
+
+
+_I18N_EXACT, _I18N_PHRASES = _load_i18n()
+
+
+def _lang_index():
+  lang = st.session_state.get("lang_value", "English")
+  return {"বাংলা": 0, "हिन्दी": 1}.get(lang)
+
+
+def tr(text):
+  """Translate a UI string into the chosen language (English passes through unchanged)."""
+  idx = _lang_index()
+  if idx is None or not isinstance(text, str) or not text.strip() or text.lstrip().startswith("<style"):
+    return text
+  core = text.strip()
+  if core in _I18N_EXACT:
+    return text.replace(core, _I18N_EXACT[core][idx])
+  out = text
+  for pattern, bn, hi in _I18N_PHRASES:
+    out = pattern.sub(lambda m, r=(hi if idx else bn): r, out)
+  return out
+
+
+_TR_FUNCS = ["markdown", "caption", "subheader", "header", "title", "success", "info", "warning", "error",
+             "button", "form_submit_button", "text_input", "text_area", "number_input", "selectbox", "radio",
+             "file_uploader", "expander", "checkbox", "write", "image"]
+
+
+def _wrap_translating(fn, name, skip):
+  def wrapper(*args, **kwargs):
+    if _lang_index() is None:
+      return fn(*args, **kwargs)
+    args = list(args)
+    if name == "write":
+      args = [tr(a) if isinstance(a, str) else a for a in args]
+    elif name != "image" and len(args) > skip and isinstance(args[skip], str):
+      args[skip] = tr(args[skip])
+    for key in ("placeholder", "help", "caption"):
+      if isinstance(kwargs.get(key), str):
+        kwargs[key] = tr(kwargs[key])
+    label = args[skip] if len(args) > skip else ""
+    if name in ("selectbox", "radio") and not str(label).startswith("🌐"):
+      base = kwargs.get("format_func") or str
+      kwargs["format_func"] = lambda o, _b=base: tr(_b(o))
+    return fn(*args, **kwargs)
+  return wrapper
+
+
+def _install_translation():
+  originals = st.__dict__.setdefault("_gs_originals", {})
+  for name in _TR_FUNCS:
+    originals.setdefault((name, "module"), getattr(st, name))
+    originals.setdefault((name, "class"), getattr(_DG, name))
+    setattr(st, name, _wrap_translating(originals[(name, "module")], name, 0))
+    setattr(_DG, name, _wrap_translating(originals[(name, "class")], name, 1))
+
+
+_install_translation()
 
 
 # --- Direct Google Sheets Connection Setup ---
@@ -501,10 +872,24 @@ if "books_db" not in st.session_state:
 
 
 # --- Sidebar Sequential Radio Navigation & User Guide ---
+_lang_choice = st.sidebar.radio(
+    "🌐 Language / ভাষা / भाषा",
+    _LANG_OPTIONS,
+    index=_LANG_OPTIONS.index(st.session_state.get("lang_value", "English")),
+    horizontal=True,
+    key="lang_selector",
+)
+st.session_state["lang_value"] = _lang_choice
+if _lang_choice != "English":
+  # Indic scripts need normal letter-spacing so conjunct letters join correctly.
+  st.markdown(
+      "<style>.hero-kicker,.cap,.gate-label,.show-cap,.side-brand small{letter-spacing:0 !important;text-transform:none !important}</style>",
+      unsafe_allow_html=True,
+  )
 st.sidebar.markdown(
     _h('<div class="side-brand"><div class="mw">'
        + book3d("📚", "", "#f4c542", "#e8a317")
-       + '</div><div><b>PJC Textbook Exchange</b><small>Pass it on • Save more</small></div></div>'),
+       + '</div><div><b>Gyaan Setu</b><small>Pass it on • Save more</small></div></div>'),
     unsafe_allow_html=True,
 )
 st.sidebar.header("Navigation")
@@ -515,17 +900,21 @@ NAV_ICONS = {
     "App reviews and suggestions": "💬 ",
     "Frequently Asked Questions": "❓ ",
 }
+_menu_options = [
+    "About the Programme",
+    "Browse available books",
+    "List a book for sale",
+    "App reviews and suggestions",
+    "Frequently Asked Questions",
+]
 menu = st.sidebar.radio(
     "Go to",
-    [
-        "About the Programme",
-        "Browse available books",
-        "List a book for sale",
-        "App reviews and suggestions",
-        "Frequently Asked Questions",
-    ],
+    _menu_options,
+    index=_menu_options.index(st.session_state.get("menu_value", _menu_options[0])),
     format_func=lambda x: NAV_ICONS.get(x, "") + x,
+    label_visibility="collapsed",
 )
+st.session_state["menu_value"] = menu
 
 st.sidebar.markdown("---")
 st.sidebar.subheader("📖 Quick User Guide")
@@ -746,7 +1135,7 @@ if menu == "Browse available books":
             if phone_part:
               clean_num = phone_part
               wa_num = "91" + clean_num if len(clean_num) == 10 else clean_num
-              wa_text = f"Hi {row['Seller Name']}, I am interested in your textbook '{row['Title']}' listed on PJC Textbook Exchange."
+              wa_text = f"Hi {row['Seller Name']}, I am interested in your textbook '{row['Title']}' listed on Gyaan Setu."
               wa_url = (
                   f"https://wa.me/{wa_num}?text={wa_text.replace(' ', '%20')}"
               )
@@ -1301,18 +1690,18 @@ elif menu == "App reviews and suggestions":
 elif menu == "Frequently Asked Questions":
   st.markdown(
       _h("""<div class="section-header"><h2>❓ Frequently Asked Questions</h2>
-      <p>Quick answers about buying, selling and managing books on the PJC Textbook Exchange.</p></div>"""),
+      <p>Quick answers about buying, selling and managing books on Gyaan Setu.</p></div>"""),
       unsafe_allow_html=True,
   )
 
   faq_groups = [
       ("🏛️ About the platform", [
-          ("What is the PJC Textbook Exchange Platform?",
+          ("What is Gyaan Setu?",
            "It is a student welfare initiative maintained by **Prabhu Jagatbandhu College**. It helps students pass down their old textbooks and reference books to juniors at affordable prices, or buy what they need directly from seniors, sustainably."),
           ("Who maintains it and where is the college?",
            "The platform is maintained by **Prabhu Jagatbandhu College** (Andul-Mouri, Howrah, Pin-711302) as a student welfare initiative managed by **Dr. Kisor Mukhopadhyay**."),
           ("How many departments are covered?",
-           f"There are **{len(departments_list)} departments** listed on the platform, covering Science, Arts, Commerce and professional courses like BBA and Law. You can see them all when listing or filtering books."),
+           f"**{len(departments_list)}** departments are listed on the platform, covering Science, Arts, Commerce and professional courses like BBA and Law. You can see them all when listing or filtering books."),
       ]),
       ("📖 Buying a book", [
           ("How do I find and buy a book?",
@@ -1366,7 +1755,7 @@ elif menu == "Frequently Asked Questions":
 # ==========================================
 else:
   st.markdown(
-      _h("""<div class="section-header"><h2>ℹ️ About PJC Textbook Exchange</h2>
+      _h("""<div class="section-header"><h2>ℹ️ About Gyaan Setu</h2>
       <p>A student welfare initiative that helps students of West Bengal save money by reusing textbooks & reference books sustainably.</p></div>"""),
       unsafe_allow_html=True,
   )
@@ -1411,6 +1800,6 @@ st.markdown(
     _h('<div class="custom-footer"><div class="shelf">'
        + "".join(f'<i style="height:{h}px;background:linear-gradient(90deg,{a},{b});--d:{n * 0.35}s"></i>'
                  for n, (a, b, h) in enumerate(_spines))
-       + "</div><p>Prabhu Jagatbandhu College • Student Welfare Initiative • Textbook Exchange Platform</p></div>"),
+       + "</div><p>Gyaan Setu • Prabhu Jagatbandhu College • Student Welfare Initiative</p></div>"),
     unsafe_allow_html=True,
 )

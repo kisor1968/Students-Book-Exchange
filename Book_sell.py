@@ -178,6 +178,8 @@ hr{border-color:rgba(15,81,50,.18) !important}
 .side-brand b{display:block;color:#fff;font-size:.95rem;line-height:1.2}
 .side-brand small{color:var(--gold2);font-size:.72rem;letter-spacing:.08em}
 
+.ta-out{font-size:1.25rem;font-weight:500;padding:.7rem 1rem;margin:.2rem 0 .6rem;border-radius:12px;background:#fffefa;border:2px dashed var(--em6);color:var(--em8);min-height:2.4rem;word-break:break-word}
+
 /* ---------- footer shelf ---------- */
 .custom-footer{text-align:center;color:var(--em7);font-size:.9rem;font-weight:500;padding:1rem 0 .5rem;margin-top:2.2rem}
 .shelf{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:74px;border-bottom:9px solid #7a4e1d;border-radius:0 0 6px 6px;box-shadow:0 8px 14px rgba(0,0,0,.15)}
@@ -578,6 +580,21 @@ Uttar Dinajpur ||| উত্তর দিনাজপুর ||| उत्तर 
 = Commerce / Accountancy ||| বাণিজ্য / হিসাবশাস্ত্র ||| वाणिज्य / लेखा शास्त्र
 = General / Other ||| সাধারণ / অন্যান্য ||| सामान्य / अन्य
 Error loading initial data: ||| প্রাথমিক ডেটা লোড করতে ত্রুটি: ||| प्रारंभिक डेटा लोड करने में त्रुटि:
+Typing assistant — write this in Bengali or Hindi (optional) ||| টাইপিং সহায়ক — এটি বাংলা বা হিন্দিতে লিখুন (ঐচ্ছিক) ||| टाइपिंग सहायक — इसे बांग्ला या हिन्दी में लिखें (वैकल्पिक)
+Type the text in English, choose how to convert it, then pick the right word from each list. Finally choose the field and press the button — the text is filled into the form below. ||| ইংরেজিতে লিখুন, রূপান্তরের পদ্ধতি বেছে নিন, তারপর প্রতিটি তালিকা থেকে সঠিক শব্দটি নির্বাচন করুন। শেষে ঘর বেছে বোতাম চাপুন — লেখাটি নিচের ফর্মে বসে যাবে। ||| अंग्रेज़ी में लिखें, रूपांतरण का तरीका चुनें, फिर हर सूची से सही शब्द चुनें। अंत में फ़ील्ड चुनकर बटन दबाएँ — पाठ नीचे के फ़ॉर्म में भर जाएगा।
+Write in ||| যে ভাষায় লিখবেন ||| किस भाषा में लिखें
+How to convert ||| রূপান্তরের পদ্ধতি ||| रूपांतरण का तरीका
+Sound (phonetic) ||| উচ্চারণ অনুযায়ী (ফোনেটিক) ||| उच्चारण के अनुसार (फ़ोनेटिक)
+Meaning (translate) ||| অর্থ অনুযায়ী (অনুবাদ) ||| अर्थ के अनुसार (अनुवाद)
+Type in English ||| ইংরেজিতে লিখুন ||| अंग्रेज़ी में लिखें
+e.g., Engineering Physics ||| যেমন: Engineering Physics ||| जैसे: Engineering Physics
+Pick the right word for each: ||| প্রতিটির জন্য সঠিক শব্দটি বেছে নিন: ||| हर शब्द के लिए सही विकल्प चुनें:
+Your text: ||| আপনার লেখা: ||| आपका पाठ:
+Put this text in ||| এই লেখাটি বসান ||| यह पाठ यहाँ भरें
+Use this text ||| এই লেখাটি ব্যবহার করুন ||| यह पाठ उपयोग करें
+Text placed in the form below. ||| লেখাটি নিচের ফর্মে বসানো হয়েছে। ||| पाठ नीचे के फ़ॉर्म में भर दिया गया है।
+Could not reach the online conversion service. You can still type directly in the form fields. ||| অনলাইন রূপান্তর পরিষেবায় পৌঁছানো যায়নি। আপনি সরাসরি ফর্মের ঘরেই লিখতে পারেন। ||| ऑनलाइन रूपांतरण सेवा तक नहीं पहुँच सके। आप सीधे फ़ॉर्म के फ़ील्ड में लिख सकते हैं।
+Suggestions come from Google's online tools. Please check the spelling before posting. ||| প্রস্তাবগুলি গুগলের অনলাইন টুল থেকে আসে। পোস্ট করার আগে বানান দেখে নিন। ||| सुझाव गूगल के ऑनलाइन टूल से आते हैं। पोस्ट करने से पहले वर्तनी जाँच लें।
 """
 
 _LANG_OPTIONS = ["English", "বাংলা", "हिन्दी"]
@@ -659,6 +676,122 @@ def _install_translation():
 
 
 _install_translation()
+
+
+# ==========================================================
+# Typing assistant (Bengali / Hindi mode only): lets a seller write listing text in
+# Bengali or Hindi by (a) phonetic conversion of English letters or (b) translation,
+# choosing the right word from a drop-down for every word. Uses Google's online tools;
+# if they cannot be reached the form still works with normal typing.
+# ==========================================================
+import html as _html
+import json as _json
+import urllib.parse as _urlparse
+import urllib.request as _urlreq
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _fetch_json(url):
+  req = _urlreq.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+  with _urlreq.urlopen(req, timeout=5) as resp:
+    return _json.loads(resp.read().decode("utf-8"))
+
+
+def _unique(items):
+  seen, out = set(), []
+  for item in items:
+    if isinstance(item, str) and item.strip() and item not in seen:
+      seen.add(item)
+      out.append(item)
+  return out
+
+
+def phonetic_options(word, code):
+  """English letters -> native-script spellings (e.g. 'ami' -> আমি)."""
+  query = _urlparse.urlencode({"text": word, "ime": f"transliteration_en_{code}", "num": 6,
+                               "cp": 0, "cs": 1, "ie": "utf-8", "oe": "utf-8", "app": "demopage"})
+  data = _fetch_json("https://inputtools.google.com/request?" + query)
+  if data and data[0] == "SUCCESS":
+    return _unique(data[1][0][1])
+  return []
+
+
+def meaning_options(word, code):
+  """English word -> translated words (main translation first, then alternatives)."""
+  query = _urlparse.urlencode([("client", "gtx"), ("sl", "en"), ("tl", code),
+                               ("dt", "t"), ("dt", "bd"), ("dt", "at"), ("q", word)])
+  data = _fetch_json("https://translate.googleapis.com/translate_a/single?" + query)
+  found = []
+  try:
+    found.append("".join(seg[0] for seg in data[0] if seg and seg[0]))
+  except Exception:
+    pass
+  try:
+    for entry in data[1] or []:
+      found += list(entry[1])
+  except Exception:
+    pass
+  try:
+    for item in data[5] or []:
+      for alt in item[2] or []:
+        found.append(alt[0])
+  except Exception:
+    pass
+  return _unique(found)
+
+
+def _fill_field(field_key, value, done_key):
+  st.session_state[field_key] = value
+  st.session_state[done_key] = True
+
+
+def typing_assistant(fields, prefix):
+  """fields: {form label: session key of the form widget}."""
+  ui_lang = st.session_state.get("lang_value", "English")
+  if ui_lang == "English":
+    return
+  raw_selectbox = st.__dict__["_gs_originals"][("selectbox", "module")]  # keep English words untranslated
+  with st.expander("✍️ Typing assistant — write this in Bengali or Hindi (optional)"):
+    st.caption("Type the text in English, choose how to convert it, then pick the right word from each list. "
+               "Finally choose the field and press the button — the text is filled into the form below.")
+    c1, c2 = st.columns(2)
+    with c1:
+      target = st.radio("Write in", ["বাংলা", "हिन्दी"], index=0 if ui_lang == "বাংলা" else 1,
+                        horizontal=True, key=f"{prefix}_ta_lang")
+    with c2:
+      mode = st.radio("How to convert", ["Sound (phonetic)", "Meaning (translate)"],
+                      horizontal=True, key=f"{prefix}_ta_mode")
+    code = "bn" if target == "বাংলা" else "hi"
+    use_sound = mode.startswith("Sound")
+    source = st.text_input("Type in English", key=f"{prefix}_ta_src", placeholder="e.g., Engineering Physics")
+    words = source.split()[:12]
+    if words:
+      st.markdown("**" + "Pick the right word for each:" + "**")
+      cols = st.columns(3)
+      chosen, failed = [], False
+      for i, word in enumerate(words):
+        try:
+          options = (phonetic_options if use_sound else meaning_options)(word, code) if any(c.isalpha() for c in word) else []
+        except Exception:
+          options, failed = [], True
+        options = _unique(options + [word])  # the English word is always kept as the last choice
+        with cols[i % 3]:
+          chosen.append(raw_selectbox(word, options, key=f"{prefix}_ta_w{i}_{code}_{int(use_sound)}_{word}"))
+      if failed:
+        st.warning("Could not reach the online conversion service. You can still type directly in the form fields.")
+      composed = " ".join(chosen)
+      st.markdown("**" + "Your text:" + "**")
+      st.markdown(f'<div class="ta-out">{_html.escape(composed)}</div>', unsafe_allow_html=True)
+      d1, d2 = st.columns([2, 1])
+      with d1:
+        field_label = st.selectbox("Put this text in", list(fields.keys()), key=f"{prefix}_ta_field")
+      with d2:
+        st.markdown("<div style='height:1.9rem'></div>", unsafe_allow_html=True)
+        st.button("✅ Use this text", key=f"{prefix}_ta_use", on_click=_fill_field,
+                  args=(fields[field_label], composed, f"{prefix}_ta_done"))
+      st.caption("Suggestions come from Google's online tools. Please check the spelling before posting.")
+    if st.session_state.pop(f"{prefix}_ta_done", False):
+      st.success("Text placed in the form below.")
 
 
 # --- Direct Google Sheets Connection Setup ---
@@ -1472,12 +1605,18 @@ elif menu == "List a book for sale":
       unsafe_allow_html=True,
   )
 
+  typing_assistant(
+      {"Book Title": "lf_title", "Author / Publisher": "lf_author",
+       "Institution / Other": "lf_inst", "Your Full Name": "lf_name"},
+      "list",
+  )
+
   with st.form("book_list_form"):
     col1, col2 = st.columns(2)
 
     with col1:
-      title = st.text_input("Book Title*")
-      author = st.text_input("Author / Publisher*")
+      title = st.text_input("Book Title*", key="lf_title")
+      author = st.text_input("Author / Publisher*", key="lf_author")
       department = st.selectbox("Department / Stream*", departments_list)
       semester = st.selectbox("Target Semester*", semesters_list)
       district = st.selectbox("Select District*", options=wb_districts)
@@ -1495,13 +1634,14 @@ elif menu == "List a book for sale":
       condition = st.selectbox(
           "Book Condition*", ["Like New", "Good", "Fair / Heavily Used"]
       )
-      seller_name = st.text_input("Your Full Name*")
+      seller_name = st.text_input("Your Full Name*", key="lf_name")
       contact = st.text_input(
           "Your WhatsApp Number or Email*",
           placeholder="e.g., 9876543210 or email@domain.com",
       )
       institution = st.text_input(
           "Institution / Other*",
+          key="lf_inst",
           placeholder="e.g., Prabhu Jagatbandhu College",
       )
       secret_word = st.text_input(
@@ -1614,8 +1754,12 @@ elif menu == "App reviews and suggestions":
 
   with col_form:
     st.subheader("📝 Leave Your Feedback")
+    typing_assistant(
+        {"Your Name / Student ID": "rv_name", "Your Review or Suggested Modifications": "rv_text"},
+        "rev",
+    )
     with st.form("review_form"):
-      rev_name = st.text_input("Your Name / Student ID*")
+      rev_name = st.text_input("Your Name / Student ID*", key="rv_name")
       rev_dept = st.selectbox("Your Department*", departments_list)
       rev_rating = st.selectbox(
           "Rating*",
@@ -1629,6 +1773,7 @@ elif menu == "App reviews and suggestions":
       )
       rev_text = st.text_area(
           "Your Review or Suggested Modifications*",
+          key="rv_text",
           placeholder="Share what works well or what features should be added...",
       )
 
